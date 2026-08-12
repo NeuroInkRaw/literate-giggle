@@ -56,6 +56,11 @@ fail the build.
 
 ## Taking a run somewhere else
 
+The footer shows a build stamp (`build <date> · <hash>`). If you are unsure
+whether your browser is showing the current file, compare it against the stamp
+in the repo's `prototype/play.html` — browsers and CDNs both cache this file
+happily.
+
 While playing, every decision can carry a note — the `+ note` link under any
 resolved card, or just press `N` after choosing. Notes are optional and saved
 into the transcript.

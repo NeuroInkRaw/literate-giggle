@@ -67,6 +67,8 @@
   .bar button { background: none; border: none; color: var(--ink-faint);
     font: inherit; cursor: pointer; text-decoration: underline dotted; padding: 0; }
   .bar button:hover { color: var(--ink); }
+  .build { margin-left: auto; color: var(--ink-faint); opacity: .75;
+    font-variant-numeric: tabular-nums; }
   #debug { display: none; margin-top: .7rem; padding: .6rem .8rem; border: 1px dashed var(--line);
     font-size: .76rem; color: var(--ink-dim); font-variant-numeric: tabular-nums;
     font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.5; }
@@ -110,6 +112,7 @@
     <button id="saveLog">download transcript</button>
     <button id="dbgToggle">debug panel</button>
     <button id="restart">restart run</button>
+    <span class="build" id="build">dev build (index.html)</span>
   </div>
   <div id="debug"></div>
 </div></footer>
