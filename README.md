@@ -14,18 +14,37 @@ and Hard Rule changes.
 
 ## Playing the prototype
 
-Open `prototype/index.html` in a browser. No server, no build step, no
-dependencies. The debug panel (bottom left) shows the hidden stats and is off
-by default — the point is feeling the hidden spine, not reading it.
+`prototype/play.html` is a single self-contained file — all cards, engine and
+UI inlined, no server, no build step, no dependencies, nothing beside it. Three
+ways to play it:
+
+1. **Download and open it.** On the GitHub page for `prototype/play.html`,
+   click the download (⤓) button, then open the file. Double-clicking works;
+   so does dragging it into a browser tab.
+2. **GitHub Pages** (nicest URL, one-time setup). Repo Settings → Pages →
+   Source: *Deploy from a branch* → pick the branch → `/ (root)` → Save. After
+   a minute it serves at
+   `https://neuroinkraw.github.io/literate-giggle/prototype/play.html`.
+3. **A raw-HTML proxy**, no setup: take the file's `raw.githubusercontent.com`
+   URL and swap the host for `raw.githack.com`. GitHub itself always serves
+   `.html` as plain text, which is why the raw URL alone shows you source code
+   instead of a game.
+
+`prototype/index.html` is the same game with the scripts kept in separate
+files; it is the version to edit, and it only works locally.
+
+The debug panel (bottom left) shows the hidden stats and is off by default —
+the point is feeling the hidden spine, not reading it.
 
 ## Working on it
 
-    python3 prototype/build.py         # cards/**/*.yaml -> prototype/cards.js
+    python3 prototype/build.py         # cards -> cards.js, and index -> play.html
     node prototype/simulate.mjs 600    # 600 runs per policy vs the pacing bar
 
-The YAML in `cards/` is the source of truth. `prototype/cards.js` is generated
-and committed so the game opens without tooling — **run build.py after editing
-any card.** build.py also validates: unknown effect verbs, gated repeatable
+The YAML in `cards/` is the source of truth, and `prototype/index.html` is the
+UI's. `prototype/cards.js` and `prototype/play.html` are both generated and
+committed so the game opens without tooling — **run build.py after editing any
+card or the UI**, or the downloadable file will be stale. build.py also validates: unknown effect verbs, gated repeatable
 deck cards (Hard Rule 3), and `day` prereqs outside the spine (Hard Rule 4) all
 fail the build.
 
