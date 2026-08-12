@@ -12,6 +12,16 @@ T10. Naming pass proposed.                     design/naming-proposals-v1.md
 
 Per-decision notes + run transcript export + design/ai-briefing.md
     (a self-contained primer for handing a run to another model).
+T14. Fail-branch flavor text (pass_flavor/fail_flavor) authored for all 47
+     tested choices across every card, replacing a hardcoded generic phrase
+     that was rendering on every failed test in the game. Found via a real
+     playtest transcript. build.py now warns (non-fatal) if a new tested
+     choice ships without fail_flavor.
+T15. Outside-perspective content (HB-004, MK-002, SH-003) — sailor/outsider
+     rumor texture, shipped as an UNRATIFIED lore proposal per CLAUDE.md
+     division of labor. See design/naming-proposals-v1.md "New proposal:
+     outside perspective." Needs Landon's read on the two proposed outside
+     names for the island before any card states one outright.
 
 Also delivered, not on the original list:
 - design/mechanics-v0.md — the rulings layer (state ranges, ending regions,

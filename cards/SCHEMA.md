@@ -25,10 +25,23 @@ All cards are YAML list entries in their pool/deck file. One file per pool.
     - text: What the player reads
       test: quality >= n          # optional gate or skill-test
       pass: { effects }
+      pass_flavor: >              # optional, tested choices only. One line
+        of in-scene continuation prose, rendered like body_seed. This is
+        what the player sees when a test passes — write it so it never
+        needs a bare "success" to feel complete.
       fail: { effects }
-      effect: { effects }         # ungated form
+      fail_flavor: >              # same, for the fail branch. This is what
+        stands in for a flat pass/fail verdict — required in practice for
+        any choice whose failure isn't already obvious from the effects,
+        since the engine's only fallback is silence.
+      effect: { effects }         # ungated form — no test, so no flavor split
       note: designer intent, never rendered
 ```
+
+`pass_flavor` / `fail_flavor` only apply to a `test:` choice — an ungated
+`effect:` choice has no branch to distinguish, so write the outcome into
+`body_seed` or the choice `text` itself instead. Untested choices need no
+flavor field; there is nothing to disambiguate.
 
 ## Effect vocabulary
 `beacon_standing, chorus_standing, scarring, heat, firefly_trust,

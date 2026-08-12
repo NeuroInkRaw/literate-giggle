@@ -30,11 +30,16 @@
     - text: Look at what everyone is facing.
       test: dream_thread >= 2
       pass: { dream_thread: 1, axis_nudge: "awake:2" }
+      pass_flavor: You look, and it isn't a thing you see so much as a direction the whole room agrees on — the way a compass agrees, not the way a crowd does.
       fail: { entrainment: 2 }
+      fail_flavor: You look. It is only the wall, and the backs of people you know, standing however people stand. You feel foolish for the effort.
       note: >
         HARD RULE 1. There is nothing to see and the card must never
         imply there was something to see and he missed it. What he gets
         is the *fact of the direction* — the lean, not the thing leaned at.
+        The pass/fail flavor above is written the same way: pass gets the
+        fact of a direction, fail gets nothing at all. Neither may ever
+        describe an object at the far end of the lean.
 
 - id: SL-009
   title: Lazar's Eyes
@@ -52,7 +57,9 @@
     - text: Look at what Lazar is looking at.
       test: gray_witness
       pass: { dream_thread: 2, unlock: SL-013 }
+      pass_flavor: You follow his eyes, and for the length of one breath you are looking from outside the dream instead of in it.
       fail: { dream_thread: 1 }
+      fail_flavor: You follow his eyes and find only the same shared dream everyone else is having, without whatever it is that lets his run different.
     - text: Force yourself awake.
       effect: { flag: craving, entrainment: 1 }
   note: >

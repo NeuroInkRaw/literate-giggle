@@ -91,6 +91,44 @@ champion — the sign changes).
 
 ---
 
+## New proposal: outside perspective (rumor texture)
+
+Raised by a playtest note, not by the design doc — flagged here because it
+invents lore beyond §1–9 and needs the same signoff as everything else on this
+page. The note: *"Maybe notes from outside lands about this place. Rumors,
+historical documents, anything that gives glances at what this place looks
+like from another land... Mostly rumors from sailors, as most others that
+land here don't leave."*
+
+**Why it fits without a new mechanic.** §7's manifest already establishes that
+ships genuinely leave the island (HB-002, "you have watched them leave" —
+suspiciously, but genuinely). Outside contact is already canon-compatible;
+this proposal just gives it a body. No new pool, no new stat — three ordinary
+texture cards, one each in harbor, market, and shore, gated the normal way
+(always drawable, cheap effects). `cards/harbor/deck.yaml` HB-004,
+`cards/market/deck.yaml` MK-002, `cards/shore/deck.yaml` SH-003.
+
+**What's actually invented, and needs a ruling:**
+- A name outsiders use for the island, distinct from the in-world "the Croon"
+  — sailors who never get close enough to learn the in-world name would
+  logically have their own. HB-004's card proposes a *hazard-notation*
+  register ("steady light, keep clear") rather than a place-name, on the
+  theory that outsiders relate to it as a thing to avoid, not a destination —
+  but the exact wording is unwritten in any card, deliberately, pending your
+  call.
+- SH-003 proposes a *second* outside name, from a navigator's chart rather
+  than a sailor's mouth — same open question, different register (a
+  navigator annotates, a sailor gossips).
+- MK-002 implies outbound mail from the island is unreliable without stating
+  why, which rhymes with HB-002's ledger but is a new detail, not a restated
+  one.
+
+None of the three cards commits to specific answer text for these — they end
+in a designer `note:` describing the shape of an answer, exactly as SL-013
+does, rather than putting invented lore in the player's mouth. If you like the
+concept but not these three cards, the shape (one cheap rumor card per
+outward-facing deck) is reusable with entirely different content.
+
 ## Open, deliberately
 
 The gray wizards have no name from inside the culture that is not "a story to

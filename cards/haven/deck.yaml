@@ -31,7 +31,9 @@
     - text: Sell it. (25 peals)
       test: firefly_trust >= 3
       pass: { coin: 25, flag_clear: has_stone, item_remove: sleepstone, heat: 1, entrainment: 2 }
+      pass_flavor: Someone you trust knows someone who doesn't ask questions. The peals feel heavier in your hand than the stone ever did.
       fail: {}
+      fail_flavor: No one you know will touch it. You wrap it back in the black cloth.
       note: >
         Needs trust to find a buyer at all. Selling it is the single most
         consequential economic act in the run and the card is casual about it.
@@ -71,7 +73,9 @@
     - text: Take ink from the newest one. It gives it up easily.
       test: scarring >= 3
       pass: { pigment: black, scarring: 1, heat: 1 }
+      pass_flavor: It comes away easier than it should, dark and willing, like it wanted somewhere else to be.
       fail: {}
+      fail_flavor: There isn't enough of it yet to spare. You set the mirror down instead.
       note: >
         Black pigment costs a mark to make. He is painting with the thing
         that is writing on him and the game never comments.
@@ -91,7 +95,9 @@
     - text: Spend the evening on it. Get the yellow.
       test: item_inks
       pass: { pigment: yellow, axis_nudge: center, tether_nudge: away }
+      pass_flavor: It comes out the color of the gorse itself, stronger than you expected, and there's a canvas waiting for it.
       fail: { flag: wants_inks }
+      fail_flavor: You boil it anyway, out of habit more than plan, and have nowhere at all to put the colour once it's made.
       note: >
         Made, not found — Landon's line is the template: "I don't know if
         I have enough yellow for that, I'll have to make some before I
@@ -100,7 +106,9 @@
     - text: Spend the evening on it and let the Hush go unanswered.
       test: item_inks
       pass: { pigment: yellow, heat: 1, entrainment: -1, tether_nudge: "away:2" }
+      pass_flavor: You let the evening run past curfew over a pot that becomes something, and it is worth it.
       fail: { heat: 1, entrainment: -1 }
+      fail_flavor: You let the evening run past curfew over a pot with nothing to show for it, and it is worth it anyway.
       note: >
         Attention reclaimed is attention withdrawn from the pool. Making
         art literally reduces entrainment. Never state this anywhere.

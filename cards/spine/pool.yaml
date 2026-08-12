@@ -33,6 +33,7 @@
     - text: Attest the new marks. Say them out loud before he finds them.
       test: unregistered >= 1
       pass: { register_sync: true, beacon_standing: -1, heat: -1, tether_nudge: bound }
+      pass_flavor: You get the words out before he lifts the tome. His pencil moves once, unhurried, and something in your rank quietly recalibrates.
       fail: {}
       note: >
         Honest, permanent, and the rank never comes back. Most players
@@ -40,7 +41,9 @@
     - text: Keep your arms where he expects them.
       test: unregistered <= concealment
       pass: { heat: -1 }
+      pass_flavor: He goes over the usual ground and doesn't linger anywhere he shouldn't.
       fail: { heat: 1, flag: marks_noted }
+      fail_flavor: His thumb catches on the new one before you can angle away. He says nothing. He doesn't need to — the twine changes colour under his hand.
       note: >
         concealment = 1 + (beacon_standing>=4) + cowl - normalcy_strain
         - marks_noted. The second unregistered mark is where it bites.
@@ -52,12 +55,16 @@
     - text: Mention the commotion at the docks.
       test: firefly_trust >= 2
       pass: { flag: guard_owes_gossip }
+      pass_flavor: He wants to hear it, and for the length of the telling forgets to look anywhere but your face.
       fail: { heat: 1 }
+      fail_flavor: He isn't interested in gossip today. The look he gives you costs more than the one you were trying to avoid.
       note: you actually know dock gossip. That is what trust buys here.
     - text: The stone is in your robe pocket. Right now.
       test: "stone_on_person and unregistered <= concealment"
       pass: { flag: kept_it_through, tether_nudge: away }
+      pass_flavor: It stays still against your hip the whole time, and you don't breathe out until you're three steps past the podium.
       fail: { heat: 3, flag: marks_noted }
+      fail_flavor: You feel it shift in the cloth as he leans in, and for one full second you are certain he heard it too.
 
 - id: SP-001
   title: A Gray Abroad
@@ -93,7 +100,9 @@
     - text: Present yourself as though nothing has changed.
       test: normalcy_strain <= 1
       pass: { world_flag: new_recensor }
+      pass_flavor: He doesn't linger on you any longer than he lingers on anyone else in the queue.
       fail: { heat: 1, world_flag: new_recensor }
+      fail_flavor: He doesn't buy it. Nothing dramatic — just a longer look than the others got, and a mark you don't see him make.
     - text: Ask after the old one by name.
       effect: { heat: 1, world_flag: new_recensor, flag: asked_after_him }
       note: >

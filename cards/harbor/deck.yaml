@@ -42,7 +42,9 @@
     - text: Try it in the other direction — speak, and watch what the water does.
       test: water_voice
       pass: { dream_thread: 1, scarring: 1, heat: 1 }
+      pass_flavor: The sound goes out and does not come back. Not muffled — spent. Something out there takes it and doesn't give change.
       fail: { entrainment: 1 }
+      fail_flavor: Nothing comes back. You feel a fool standing ankle-deep talking to the tide, and you go back to watching hands.
       note: >
         The sound goes out and does not come back. Not muffled — spent.
         Something takes it. Never say what.
@@ -70,14 +72,18 @@
     - text: Read back a year. Count the names that appear in both columns.
       test: dream_thread >= 2
       pass: { dream_thread: 1, axis_nudge: "awake:2", tether_nudge: away, heat: 1 }
+      pass_flavor: Every departure has a matching arrival within the fortnight. Same hand, same names. He is not falsifying it. That is worse.
       fail: { entrainment: 1 }
+      fail_flavor: The columns blur into ordinary arithmetic. Ships came, ships went. You close the ledger no wiser.
       note: >
         Every departure has a matching arrival within the fortnight.
         Same hand, same names. He is not falsifying it. That is worse.
     - text: Buy the harbourmaster a drink and let it alone. (3 peals)
       test: coin >= 3
       pass: { coin: -3, firefly_trust: 1, entrainment: 1, axis_nudge: center }
+      pass_flavor: He drinks like a man who has answered this question before and will again, and neither of you brings up the ledger.
       fail: {}
+      fail_flavor: Your purse says otherwise. He pours for someone who can pay, and you walk on.
 
 - id: HB-003
   title: Elrich's Pipe
@@ -99,15 +105,56 @@
     - text: Give him the godsweed you're carrying.
       test: item_godsweed
       pass: { item_remove: godsweed, flag: elrich_obliged, unlock: TW-003 }
+      pass_flavor: He takes it without a word and packs the ordinary pipe instead. He does not ask where you got it, and the not-asking is the whole transaction.
       fail: {}
+      fail_flavor: You have none to give. He nods like he expected as much, and packs the ordinary pipe anyway.
       note: >
         Opens his floor a tier early. He does not ask where you got it,
         and the not-asking is the whole transaction.
     - text: Ask him, straight, what the lamp is for.
       test: dream_thread >= 3
       pass: { dream_thread: 1, flag: elrich_warned, heat: 2, axis_nudge: "awake:2" }
+      pass_flavor: He doesn't answer. He asks, instead, how you've been sleeping — and waits, actually waits, for the true answer.
       fail: { entrainment: 1 }
+      fail_flavor: He gives you the doctrinal answer, warm and complete, and for a moment it is exactly enough.
       note: >
         On fail he gives the doctrinal answer and it is genuinely
         comforting and the player takes entrainment for being comforted.
         On pass he does not answer. He asks how you are sleeping.
+
+- id: HB-004
+  title: The Boat That Doesn't Stay
+  deck: harbor
+  type: texture
+  prereqs: {}
+  weight: 7
+  repeatable: true
+  body_seed: >
+    A trading sloop that never ties up longer than the tide allows,
+    crew that won't come past the customs shed. The mate trades gossip
+    for water the same as anyone, if you ask before the lines go out.
+  choices:
+    - text: Ask what they call this place, out past the shoals.
+      effect: { axis_nudge: center, flag: heard_outside_name }
+      note: >
+        PROPOSAL — unratified lore, see design/naming-proposals-v1.md
+        "New proposal: outside perspective." Raised by a playtest note
+        asking for outside-world texture: rumors from sailors, since
+        almost no one else who lands here leaves. Suggested answer, not
+        yet rendered in any prose: the charts mark it as a hazard rather
+        than a destination — "steady light, keep clear" — distinct from
+        the in-world "the Croon," because outsiders never got close
+        enough to learn the in-world name. Landon's call on the wording.
+    - text: Ask if the towers are spoken of past the shoals.
+      test: firefly_trust >= 1
+      pass: { flag: outside_knows_something }
+      pass_flavor: "\"Wider berth than the chart asks for,\" he says. \"Can't tell you why. Just what the old captains taught us.\""
+      fail: {}
+      fail_flavor: He's not interested in port talk beyond the tide table. You get your water and nothing else.
+      note: PROPOSAL, same caveat as above.
+    - text: Trade for water and leave it at that. (1 peal)
+      test: coin >= 1
+      pass: { coin: -1 }
+      pass_flavor: He fills your skin without a second look, and the lines go back out before you've finished thanking him.
+      fail: {}
+      fail_flavor: You've nothing to trade. He shrugs and casts off anyway — the water was never really the point of asking.

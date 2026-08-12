@@ -28,7 +28,9 @@
     - text: Count it. See if it is the same as yesterday.
       test: dream_thread >= 1
       pass: { dream_thread: 1, axis_nudge: "awake:2" }
+      pass_flavor: The gap holds the same shape it held yesterday, and the day before. You are certain of it now.
       fail: { entrainment: 1 }
+      fail_flavor: You lose the count somewhere before the door, the way you always do, and dress in the dark like any other morning.
       note: >
         Before the stone, he cannot hold the count in his head long enough.
         The fail branch is not punishment — it is the shape of not-yet-awake.
@@ -55,12 +57,16 @@
     - text: Ask where the bread comes from.
       test: firefly_trust >= 2
       pass: { firefly_trust: 1, flag: kitchen_route }
+      pass_flavor: He tells you. It costs him something to say it plainly, and you understand you've been handed more than bread.
       fail: { flag_clear: peter_bond }
+      fail_flavor: He goes quiet in the particular way that means the question cost him something. He doesn't knock again for a while.
       note: he doesn't lie to you. He just stops knocking for a while.
     - text: Tell him you slept badly. Watch his face do nothing.
       test: dream_thread >= 2
       pass: { dream_thread: 1, axis_nudge: awake }
+      pass_flavor: His face does nothing, exactly as it always does, and for the first time you're sure that's a choice and not an absence.
       fail: { entrainment: 1 }
+      fail_flavor: His face does nothing, exactly as it always does, and you can't tell anymore if that's kindness or just Peter.
 
 - id: WK-003
   title: The Swaddle Came In
@@ -92,7 +98,9 @@
     - text: Hum against it, the way Elrich showed you.
       test: water_voice
       pass: { scarring: 1, dream_thread: 1, axis_nudge: "awake:2" }
+      pass_flavor: The note holds, and for a few steps the fog gives you back your own footsteps instead of its own.
       fail: { entrainment: 1 }
+      fail_flavor: The note doesn't hold. The fog takes it the way it takes everything, and you walk the rest of the way slow, with a hand on the wall.
       note: the trade in miniature. Clarity costs a mark, every time.
 
 - id: WK-004
@@ -137,7 +145,9 @@
     - text: Walk past at the ordinary speed. Ordinary is a skill.
       test: normalcy_strain <= 1
       pass: { heat: -1 }
+      pass_flavor: You manage it. Neither of them so much as looks up from the tome between them.
       fail: { heat: 1 }
+      fail_flavor: Ordinary doesn't come easily this morning. One of them tracks you the whole length of the stair.
       note: >
         The Masquerade check. Being conspicuously awake fails this exactly
         as hard as being conspicuously entrained — that is what
@@ -166,7 +176,9 @@
     - text: Use the gap. The podium's tome drawer is right there.
       test: heat >= 3
       pass: { flag: read_own_record, dream_thread: 1, heat: 1, tether_nudge: "away:2" }
+      pass_flavor: The drawer gives on the second pull. Your own page is thinner than you expected, and busier.
       fail: { heat: 3 }
+      fail_flavor: The drawer sticks, then gives all at once, loud enough that for one very bad second you're certain someone heard.
       note: only the desperate think of this. Desperation unlocking options
             is characterization through mechanics.
   note: >

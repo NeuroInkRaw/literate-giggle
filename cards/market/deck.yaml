@@ -23,12 +23,16 @@
     - text: Tell one the truth — you're workers, nothing more.
       test: firefly_trust >= 2
       pass: { firefly_trust: 2, tether_nudge: away, unlock: MK-001 }
+      pass_flavor: She takes it better than you expected — not relief, exactly, but something closer to being trusted with a fact instead of a comfort.
       fail: { firefly_trust: -2 }
+      fail_flavor: She doesn't want the truth. She wanted the blessing, and you've taken it back without giving her anything in its place.
       note: below trust 2 you broke something they needed and got nothing for it.
     - text: Ask why they can't leave. Really ask.
       test: dream_thread >= 1
       pass: { dream_thread: 1, axis_nudge: awake }
+      pass_flavor: She answers. It is a real answer, and this time it lands somewhere and stays.
       fail: { entrainment: 1 }
+      fail_flavor: She answers, and it is a real answer, and it slides straight through you like you asked her the time.
       note: the answer only lands if you've already slept clean.
 
 - id: SL-006
@@ -46,15 +50,21 @@
     - text: Bet on the stranger with the silver hands. (6 peals)
       test: coin >= 6
       pass: { coin: 12, flag: croy_met, entrainment: 2 }
+      pass_flavor: The stranger wins, and the room's noise turns on its heel and comes looking for you to settle up.
       fail: {}
+      fail_flavor: You count what's in your pocket and it isn't enough to sit at this table.
     - text: Bet on Ludvar, the local champion. (6 peals)
       test: coin >= 6
       pass: { coin: -6, firefly_trust: 1, flag: croy_met, entrainment: 2 }
+      pass_flavor: Ludvar wins, same as always, and the room treats it like weather rather than a contest.
       fail: {}
+      fail_flavor: Not tonight. You watch from the rail instead, hands empty.
     - text: Watch his hands instead of the game.
       test: heat >= 1
       pass: { flag: [croy_met, croy_knows_you_saw], dream_thread: 1, tether_nudge: away }
+      pass_flavor: You've palmed enough contraband yourself to know what his hands are doing, and he catches you knowing it.
       fail: { flag: croy_met }
+      fail_flavor: You watch anyway, but you haven't learned to read a table yet, and his hands tell you nothing.
       note: you know what hiding looks like. That is the only qualification.
   note: >
     Croy reads the tower as "trying to build much more than a
@@ -76,13 +86,17 @@
     - text: Stay conscious — hum against the wave.
       test: water_voice
       pass: { flag: gray_witness, dream_thread: 1, scarring: 1, pigment: gray, tether_nudge: "away:2" }
+      pass_flavor: You stay upright against a wave that puts a whole square to sleep, and the gray figure pauses, for exactly one step, like it noticed.
       fail: { coin: -6, entrainment: 2 }
+      fail_flavor: The wave takes you with everyone else. You come to on the cobbles with your pockets lighter.
     - text: Drop. Play dead with the rest.
       effect: { pigment: gray, entrainment: 1 }
     - text: Follow it, after it leaves.
       test: heat <= 2
       pass: { flag: [gray_witness, followed_the_gray], heat: 2, pigment: gray, dream_thread: 1 }
+      pass_flavor: You keep enough distance to pass for hurrying rather than following, right up until the steps that aren't there anymore.
       fail: { heat: 2 }
+      fail_flavor: Someone marks you running, and a hand finds your shoulder before you've gone ten steps.
       note: only if you can afford to be seen running.
   note: >
     They use the island's magic unbound by registration. They are what
@@ -108,7 +122,9 @@
     - text: Break eye contact with the bowl. Pay and go up. (3 peals)
       test: dream_thread >= 1
       pass: { coin: -3, flag: took_the_room, axis_nudge: awake }
+      pass_flavor: You pay before you look back at it twice, and the stairs up feel steeper than three peals should buy.
       fail: { coin: -3, flag: took_the_room, entrainment: 3, dream_thread: 1 }
+      fail_flavor: You mean to look away. The bowl is very patient, and so, it turns out, is the ringing.
       note: clean sleepers can resist. Everyone else pays twice.
     - text: Ask the innkeeper why the bowl sings.
       effect: { flag: innkeeper_thread, firefly_trust: 1 }
@@ -133,19 +149,55 @@
     - text: Buy inks and a canvas. (25 peals)
       test: coin >= 25
       pass: { coin: -25, item: inks, heat: 1 }
+      pass_flavor: She wraps it in butcher paper without being asked, which tells you exactly how used to this she is.
       fail: {}
+      fail_flavor: Twenty-five is more than you're carrying. She moves the salt fish back over the pots without a word.
       note: >
         Contraband, and no enforcer could tell you why. Unsanctioned
         attention is unsanctioned (§8). The heat is real and unexplained.
     - text: Ask the shopkeeper who else buys them.
       test: firefly_trust >= 2
       pass: { firefly_trust: 1, flag: other_painters, dream_thread: 1 }
+      pass_flavor: "There are three names, and she won't say them. \"One of them stopped,\" is all she gives you, moving the salt fish back over the pots."
       fail: { heat: 1 }
+      fail_flavor: She decides, visibly, that you're not owed an answer, and someone by the door decides you asked a question worth remembering.
       note: >
         There are three names. She will not say them. She says "one of
         them stopped," and moves the salt fish back.
     - text: Buy a cowl instead. Practical. Grey. Hooded. (10 peals)
       test: coin >= 10
       pass: { coin: -10, item: cowl }
+      pass_flavor: It's the kind of grey that doesn't ask to be noticed, which is the entire point of ten peals.
       fail: {}
+      fail_flavor: Ten peals you don't have. You'll keep the collar up and call it the same thing.
       note: +1 concealment at the Recension. The Masquerade, purchased.
+
+- id: MK-002
+  title: A Letter Nobody Claimed
+  deck: market
+  type: texture
+  prereqs: {}
+  weight: 6
+  repeatable: true
+  body_seed: >
+    Undershade Provisions keeps a box of post that missed its keeper —
+    names half rubbed off, postmarks from towns you've never stood in.
+    Nobody minds if you read one while you wait.
+  choices:
+    - text: Read one addressed to a keeper who isn't here anymore.
+      effect: { pigment: gray, axis_nudge: center }
+      note: >
+        PROPOSAL — unratified lore, see design/naming-proposals-v1.md
+        "New proposal: outside perspective." Suggested content if
+        authored further: a mainland relative asking why the keeper
+        stopped writing, in a tone that assumes nothing is wrong — they
+        simply don't know the post doesn't reliably leave. Rhymes with
+        HB-002's ledger without restating it; a new detail, not a copy.
+    - text: Ask the shopkeeper how the box fills if the mail doesn't come regular.
+      test: firefly_trust >= 1
+      pass: { flag: post_box_noticed }
+      pass_flavor: "\"Comes in on the boats same as everything,\" she says, not quite meeting your eye. \"Goes out slower.\""
+      fail: {}
+      fail_flavor: She's already moved on to the next customer. It isn't the kind of question this shop answers.
+    - text: Leave the box alone. It isn't yours to read.
+      effect: { axis_nudge: center }

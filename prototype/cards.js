@@ -36,10 +36,12 @@ window.CARDS = [
      "dream_thread": 1,
      "axis_nudge": "awake:2"
     },
+    "pass_flavor": "You look, and it isn't a thing you see so much as a direction the whole room agrees on \u2014 the way a compass agrees, not the way a crowd does.",
     "fail": {
      "entrainment": 2
     },
-    "note": "HARD RULE 1. There is nothing to see and the card must never imply there was something to see and he missed it. What he gets is the *fact of the direction* \u2014 the lean, not the thing leaned at.\n"
+    "fail_flavor": "You look. It is only the wall, and the backs of people you know, standing however people stand. You feel foolish for the effort.",
+    "note": "HARD RULE 1. There is nothing to see and the card must never imply there was something to see and he missed it. What he gets is the *fact of the direction* \u2014 the lean, not the thing leaned at. The pass/fail flavor above is written the same way: pass gets the fact of a direction, fail gets nothing at all. Neither may ever describe an object at the far end of the lean.\n"
    }
   ],
   "source": "cards/dream/pool.yaml"
@@ -70,9 +72,11 @@ window.CARDS = [
      "dream_thread": 2,
      "unlock": "SL-013"
     },
+    "pass_flavor": "You follow his eyes, and for the length of one breath you are looking from outside the dream instead of in it.",
     "fail": {
      "dream_thread": 1
-    }
+    },
+    "fail_flavor": "You follow his eyes and find only the same shared dream everyone else is having, without whatever it is that lets his run different."
    },
    {
     "text": "Force yourself awake.",
@@ -199,9 +203,11 @@ window.CARDS = [
      "dream_thread": 1,
      "flag": "threshold_answer"
     },
+    "pass_flavor": "\"It's warmer out here,\" she says, and looks at you like she's decided something about you by asking.",
     "fail": {
      "firefly_trust": -1
     },
+    "fail_flavor": "She looks at you the way she looks at the tower \u2014 politely, and from a distance she has no intention of closing.",
     "note": "She says: \"It's warmer out here.\" It is not warmer out there. Do not have anyone correct her.\n"
    }
   ],
@@ -244,9 +250,11 @@ window.CARDS = [
      "dream_thread": 1,
      "axis_nudge": "awake"
     },
+    "pass_flavor": "Your own page, in someone else's hand. Thinner than you'd have guessed, and colder to read than to live.",
     "fail": {
      "heat": 2
     },
+    "fail_flavor": "A boot in the corridor. You close the drawer before you've found your name and stand very straight when the Recensor rounds the corner.",
     "note": "The pages before yours go back generations. Bodies annotated, indexed, cross-referenced. Never comment on what that implies.\n"
    }
   ],
@@ -292,9 +300,11 @@ window.CARDS = [
      "axis_nudge": "awake:2",
      "heat": 1
     },
+    "pass_flavor": "The figures resolve into something, at last, that is not oil. You set the pencil down and don't pick it back up.",
     "fail": {
      "entrainment": 1
     },
+    "fail_flavor": "The figures sit in front of you and refuse to add up to anything you can hold onto. You copy them forward instead, like everyone does.",
     "note": "Never state the answer. He arrives at a quantity that is not oil and the card ends on him putting the pencil down.\n"
    }
   ],
@@ -362,9 +372,11 @@ window.CARDS = [
      "scarring": 1,
      "heat": 1
     },
+    "pass_flavor": "The sound goes out and does not come back. Not muffled \u2014 spent. Something out there takes it and doesn't give change.",
     "fail": {
      "entrainment": 1
     },
+    "fail_flavor": "Nothing comes back. You feel a fool standing ankle-deep talking to the tide, and you go back to watching hands.",
     "note": "The sound goes out and does not come back. Not muffled \u2014 spent. Something takes it. Never say what.\n"
    }
   ],
@@ -407,9 +419,11 @@ window.CARDS = [
      "tether_nudge": "away",
      "heat": 1
     },
+    "pass_flavor": "Every departure has a matching arrival within the fortnight. Same hand, same names. He is not falsifying it. That is worse.",
     "fail": {
      "entrainment": 1
     },
+    "fail_flavor": "The columns blur into ordinary arithmetic. Ships came, ships went. You close the ledger no wiser.",
     "note": "Every departure has a matching arrival within the fortnight. Same hand, same names. He is not falsifying it. That is worse.\n"
    },
    {
@@ -421,7 +435,9 @@ window.CARDS = [
      "entrainment": 1,
      "axis_nudge": "center"
     },
-    "fail": {}
+    "pass_flavor": "He drinks like a man who has answered this question before and will again, and neither of you brings up the ledger.",
+    "fail": {},
+    "fail_flavor": "Your purse says otherwise. He pours for someone who can pay, and you walk on."
    }
   ],
   "source": "cards/harbor/deck.yaml"
@@ -451,7 +467,9 @@ window.CARDS = [
      "flag": "elrich_obliged",
      "unlock": "TW-003"
     },
+    "pass_flavor": "He takes it without a word and packs the ordinary pipe instead. He does not ask where you got it, and the not-asking is the whole transaction.",
     "fail": {},
+    "fail_flavor": "You have none to give. He nods like he expected as much, and packs the ordinary pipe anyway.",
     "note": "Opens his floor a tier early. He does not ask where you got it, and the not-asking is the whole transaction.\n"
    },
    {
@@ -463,10 +481,54 @@ window.CARDS = [
      "heat": 2,
      "axis_nudge": "awake:2"
     },
+    "pass_flavor": "He doesn't answer. He asks, instead, how you've been sleeping \u2014 and waits, actually waits, for the true answer.",
     "fail": {
      "entrainment": 1
     },
+    "fail_flavor": "He gives you the doctrinal answer, warm and complete, and for a moment it is exactly enough.",
     "note": "On fail he gives the doctrinal answer and it is genuinely comforting and the player takes entrainment for being comforted. On pass he does not answer. He asks how you are sleeping.\n"
+   }
+  ],
+  "source": "cards/harbor/deck.yaml"
+ },
+ {
+  "id": "HB-004",
+  "title": "The Boat That Doesn't Stay",
+  "deck": "harbor",
+  "type": "texture",
+  "prereqs": {},
+  "weight": 7,
+  "repeatable": true,
+  "body_seed": "A trading sloop that never ties up longer than the tide allows, crew that won't come past the customs shed. The mate trades gossip for water the same as anyone, if you ask before the lines go out.\n",
+  "choices": [
+   {
+    "text": "Ask what they call this place, out past the shoals.",
+    "effect": {
+     "axis_nudge": "center",
+     "flag": "heard_outside_name"
+    },
+    "note": "PROPOSAL \u2014 unratified lore, see design/naming-proposals-v1.md \"New proposal: outside perspective.\" Raised by a playtest note asking for outside-world texture: rumors from sailors, since almost no one else who lands here leaves. Suggested answer, not yet rendered in any prose: the charts mark it as a hazard rather than a destination \u2014 \"steady light, keep clear\" \u2014 distinct from the in-world \"the Croon,\" because outsiders never got close enough to learn the in-world name. Landon's call on the wording.\n"
+   },
+   {
+    "text": "Ask if the towers are spoken of past the shoals.",
+    "test": "firefly_trust >= 1",
+    "pass": {
+     "flag": "outside_knows_something"
+    },
+    "pass_flavor": "\"Wider berth than the chart asks for,\" he says. \"Can't tell you why. Just what the old captains taught us.\"",
+    "fail": {},
+    "fail_flavor": "He's not interested in port talk beyond the tide table. You get your water and nothing else.",
+    "note": "PROPOSAL, same caveat as above."
+   },
+   {
+    "text": "Trade for water and leave it at that. (1 peal)",
+    "test": "coin >= 1",
+    "pass": {
+     "coin": -1
+    },
+    "pass_flavor": "He fills your skin without a second look, and the lines go back out before you've finished thanking him.",
+    "fail": {},
+    "fail_flavor": "You've nothing to trade. He shrugs and casts off anyway \u2014 the water was never really the point of asking."
    }
   ],
   "source": "cards/harbor/deck.yaml"
@@ -519,7 +581,9 @@ window.CARDS = [
      "heat": 1,
      "entrainment": 2
     },
+    "pass_flavor": "Someone you trust knows someone who doesn't ask questions. The peals feel heavier in your hand than the stone ever did.",
     "fail": {},
+    "fail_flavor": "No one you know will touch it. You wrap it back in the black cloth.",
     "note": "Needs trust to find a buyer at all. Selling it is the single most consequential economic act in the run and the card is casual about it.\n"
    }
   ],
@@ -566,7 +630,9 @@ window.CARDS = [
      "scarring": 1,
      "heat": 1
     },
+    "pass_flavor": "It comes away easier than it should, dark and willing, like it wanted somewhere else to be.",
     "fail": {},
+    "fail_flavor": "There isn't enough of it yet to spare. You set the mirror down instead.",
     "note": "Black pigment costs a mark to make. He is painting with the thing that is writing on him and the game never comments.\n"
    }
   ],
@@ -590,9 +656,11 @@ window.CARDS = [
      "axis_nudge": "center",
      "tether_nudge": "away"
     },
+    "pass_flavor": "It comes out the color of the gorse itself, stronger than you expected, and there's a canvas waiting for it.",
     "fail": {
      "flag": "wants_inks"
     },
+    "fail_flavor": "You boil it anyway, out of habit more than plan, and have nowhere at all to put the colour once it's made.",
     "note": "Made, not found \u2014 Landon's line is the template: \"I don't know if I have enough yellow for that, I'll have to make some before I come home.\" Without inks he boils it anyway and has nowhere to put it, which is its own small card.\n"
    },
    {
@@ -604,10 +672,12 @@ window.CARDS = [
      "entrainment": -1,
      "tether_nudge": "away:2"
     },
+    "pass_flavor": "You let the evening run past curfew over a pot that becomes something, and it is worth it.",
     "fail": {
      "heat": 1,
      "entrainment": -1
     },
+    "fail_flavor": "You let the evening run past curfew over a pot with nothing to show for it, and it is worth it anyway.",
     "note": "Attention reclaimed is attention withdrawn from the pool. Making art literally reduces entrainment. Never state this anywhere. It works even with nothing to paint on \u2014 that is the point.\n"
    },
    {
@@ -682,9 +752,11 @@ window.CARDS = [
      "tether_nudge": "away",
      "unlock": "MK-001"
     },
+    "pass_flavor": "She takes it better than you expected \u2014 not relief, exactly, but something closer to being trusted with a fact instead of a comfort.",
     "fail": {
      "firefly_trust": -2
     },
+    "fail_flavor": "She doesn't want the truth. She wanted the blessing, and you've taken it back without giving her anything in its place.",
     "note": "below trust 2 you broke something they needed and got nothing for it."
    },
    {
@@ -694,9 +766,11 @@ window.CARDS = [
      "dream_thread": 1,
      "axis_nudge": "awake"
     },
+    "pass_flavor": "She answers. It is a real answer, and this time it lands somewhere and stays.",
     "fail": {
      "entrainment": 1
     },
+    "fail_flavor": "She answers, and it is a real answer, and it slides straight through you like you asked her the time.",
     "note": "the answer only lands if you've already slept clean."
    }
   ],
@@ -722,7 +796,9 @@ window.CARDS = [
      "flag": "croy_met",
      "entrainment": 2
     },
-    "fail": {}
+    "pass_flavor": "The stranger wins, and the room's noise turns on its heel and comes looking for you to settle up.",
+    "fail": {},
+    "fail_flavor": "You count what's in your pocket and it isn't enough to sit at this table."
    },
    {
     "text": "Bet on Ludvar, the local champion. (6 peals)",
@@ -733,7 +809,9 @@ window.CARDS = [
      "flag": "croy_met",
      "entrainment": 2
     },
-    "fail": {}
+    "pass_flavor": "Ludvar wins, same as always, and the room treats it like weather rather than a contest.",
+    "fail": {},
+    "fail_flavor": "Not tonight. You watch from the rail instead, hands empty."
    },
    {
     "text": "Watch his hands instead of the game.",
@@ -746,9 +824,11 @@ window.CARDS = [
      "dream_thread": 1,
      "tether_nudge": "away"
     },
+    "pass_flavor": "You've palmed enough contraband yourself to know what his hands are doing, and he catches you knowing it.",
     "fail": {
      "flag": "croy_met"
     },
+    "fail_flavor": "You watch anyway, but you haven't learned to read a table yet, and his hands tell you nothing.",
     "note": "you know what hiding looks like. That is the only qualification."
    }
   ],
@@ -777,10 +857,12 @@ window.CARDS = [
      "pigment": "gray",
      "tether_nudge": "away:2"
     },
+    "pass_flavor": "You stay upright against a wave that puts a whole square to sleep, and the gray figure pauses, for exactly one step, like it noticed.",
     "fail": {
      "coin": -6,
      "entrainment": 2
-    }
+    },
+    "fail_flavor": "The wave takes you with everyone else. You come to on the cobbles with your pockets lighter."
    },
    {
     "text": "Drop. Play dead with the rest.",
@@ -801,9 +883,11 @@ window.CARDS = [
      "pigment": "gray",
      "dream_thread": 1
     },
+    "pass_flavor": "You keep enough distance to pass for hurrying rather than following, right up until the steps that aren't there anymore.",
     "fail": {
      "heat": 2
     },
+    "fail_flavor": "Someone marks you running, and a hand finds your shoulder before you've gone ten steps.",
     "note": "only if you can afford to be seen running."
    }
   ],
@@ -839,12 +923,14 @@ window.CARDS = [
      "flag": "took_the_room",
      "axis_nudge": "awake"
     },
+    "pass_flavor": "You pay before you look back at it twice, and the stairs up feel steeper than three peals should buy.",
     "fail": {
      "coin": -3,
      "flag": "took_the_room",
      "entrainment": 3,
      "dream_thread": 1
     },
+    "fail_flavor": "You mean to look away. The bowl is very patient, and so, it turns out, is the ringing.",
     "note": "clean sleepers can resist. Everyone else pays twice."
    },
    {
@@ -882,7 +968,9 @@ window.CARDS = [
      "item": "inks",
      "heat": 1
     },
+    "pass_flavor": "She wraps it in butcher paper without being asked, which tells you exactly how used to this she is.",
     "fail": {},
+    "fail_flavor": "Twenty-five is more than you're carrying. She moves the salt fish back over the pots without a word.",
     "note": "Contraband, and no enforcer could tell you why. Unsanctioned attention is unsanctioned (\u00a78). The heat is real and unexplained.\n"
    },
    {
@@ -893,9 +981,11 @@ window.CARDS = [
      "flag": "other_painters",
      "dream_thread": 1
     },
+    "pass_flavor": "There are three names, and she won't say them. \"One of them stopped,\" is all she gives you, moving the salt fish back over the pots.",
     "fail": {
      "heat": 1
     },
+    "fail_flavor": "She decides, visibly, that you're not owed an answer, and someone by the door decides you asked a question worth remembering.",
     "note": "There are three names. She will not say them. She says \"one of them stopped,\" and moves the salt fish back.\n"
    },
    {
@@ -905,8 +995,47 @@ window.CARDS = [
      "coin": -10,
      "item": "cowl"
     },
+    "pass_flavor": "It's the kind of grey that doesn't ask to be noticed, which is the entire point of ten peals.",
     "fail": {},
+    "fail_flavor": "Ten peals you don't have. You'll keep the collar up and call it the same thing.",
     "note": "+1 concealment at the Recension. The Masquerade, purchased."
+   }
+  ],
+  "source": "cards/market/deck.yaml"
+ },
+ {
+  "id": "MK-002",
+  "title": "A Letter Nobody Claimed",
+  "deck": "market",
+  "type": "texture",
+  "prereqs": {},
+  "weight": 6,
+  "repeatable": true,
+  "body_seed": "Undershade Provisions keeps a box of post that missed its keeper \u2014 names half rubbed off, postmarks from towns you've never stood in. Nobody minds if you read one while you wait.\n",
+  "choices": [
+   {
+    "text": "Read one addressed to a keeper who isn't here anymore.",
+    "effect": {
+     "pigment": "gray",
+     "axis_nudge": "center"
+    },
+    "note": "PROPOSAL \u2014 unratified lore, see design/naming-proposals-v1.md \"New proposal: outside perspective.\" Suggested content if authored further: a mainland relative asking why the keeper stopped writing, in a tone that assumes nothing is wrong \u2014 they simply don't know the post doesn't reliably leave. Rhymes with HB-002's ledger without restating it; a new detail, not a copy.\n"
+   },
+   {
+    "text": "Ask the shopkeeper how the box fills if the mail doesn't come regular.",
+    "test": "firefly_trust >= 1",
+    "pass": {
+     "flag": "post_box_noticed"
+    },
+    "pass_flavor": "\"Comes in on the boats same as everything,\" she says, not quite meeting your eye. \"Goes out slower.\"",
+    "fail": {},
+    "fail_flavor": "She's already moved on to the next customer. It isn't the kind of question this shop answers."
+   },
+   {
+    "text": "Leave the box alone. It isn't yours to read.",
+    "effect": {
+     "axis_nudge": "center"
+    }
    }
   ],
   "source": "cards/market/deck.yaml"
@@ -939,9 +1068,11 @@ window.CARDS = [
      "dream_thread": 1,
      "axis_nudge": "awake"
     },
+    "pass_flavor": "The old shape of it is still there, under the years. The water gives back something close to an answer.",
     "fail": {
      "unlock": "SL-007"
-    }
+    },
+    "fail_flavor": "Nothing answers. You feel the old shape of the lesson you never finished, and it needles you the rest of the walk back."
    },
    {
     "text": "Help the two fishermen drag their boat past the tideline.",
@@ -985,9 +1116,11 @@ window.CARDS = [
      "entrainment": 1,
      "axis_nudge": "awake:2"
     },
+    "pass_flavor": "There it is \u2014 a second sound, laid just behind the first, like the water saying the same thing twice for someone slow.",
     "fail": {
      "entrainment": 2
-    }
+    },
+    "fail_flavor": "There is no second arrival. Just the one sound, ordinary, and the fog closing back over where you were listening."
    },
    {
     "text": "Back up the stair. That's enough of that.",
@@ -1023,10 +1156,12 @@ window.CARDS = [
     "pass": {
      "pigment": "red"
     },
+    "pass_flavor": "Nobody times a keeper of your standing. You watch the match-light and go, unaccounted for and unbothered.",
     "fail": {
      "pigment": "red",
      "heat": 1
     },
+    "fail_flavor": "Someone notes the hour on you anyway. Five minutes, it turns out, is still five minutes to the wrong person.",
     "note": "rank buys the right to be unaccounted for. Below it, you're watched."
    },
    {
@@ -1057,7 +1192,9 @@ window.CARDS = [
      "coin": -3,
      "item": "godsweed"
     },
+    "pass_flavor": "He weighs it against nothing in particular and hands it over without meeting your eye.",
     "fail": {},
+    "fail_flavor": "Three peals is three more than you have today. He wraps it back with the rest of the catch.",
     "note": "A third sleep type, found not bought, no one tells you what it does. Elrich's pipe is \"oddly shaped\" for a reason.\n"
    },
    {
@@ -1067,7 +1204,9 @@ window.CARDS = [
      "flag": "weed_shallows",
      "firefly_trust": 1
     },
+    "pass_flavor": "He tells you, in four words, and goes back to sorting like the conversation never happened.",
     "fail": {},
+    "fail_flavor": "He looks through you, same as always, and goes back to sorting.",
     "note": "Fail is silent \u2014 he looks through you. The mute fishermen are a wall, and the wall is the tutorial for how trust works here.\n"
    },
    {
@@ -1079,6 +1218,39 @@ window.CARDS = [
    }
   ],
   "note": "Deck cards should be USABLE at any state but DEEPEN with state. Never lock the whole card; lock the best choice.\n",
+  "source": "cards/shore/deck.yaml"
+ },
+ {
+  "id": "SH-003",
+  "title": "What the Charts Call It",
+  "deck": "shore",
+  "type": "texture",
+  "prereqs": {},
+  "weight": 6,
+  "repeatable": true,
+  "body_seed": "A dead sailor's chart case, washed up and dried out on a flat rock, the paper inside gone soft but legible. Someone marked the crescent in a hand that wasn't guessing.\n",
+  "choices": [
+   {
+    "text": "Read the name they gave it.",
+    "effect": {
+     "pigment": "white",
+     "axis_nudge": "awake"
+    },
+    "note": "PROPOSAL \u2014 unratified lore, see design/naming-proposals-v1.md \"New proposal: outside perspective.\" A chart annotation is a natural second, external name to sit alongside \"the Croon,\" distinguished by whose word it is \u2014 a navigator's hazard note, not a sailor's shorthand. Specific wording is Landon's call.\n"
+   },
+   {
+    "text": "Take the chart case. Somebody paid for that ink.",
+    "effect": {
+     "coin": 2
+    }
+   },
+   {
+    "text": "Leave it for the tide to finish.",
+    "effect": {
+     "axis_nudge": "center"
+    }
+   }
+  ],
   "source": "cards/shore/deck.yaml"
  },
  {
@@ -1118,6 +1290,7 @@ window.CARDS = [
      "heat": -1,
      "tether_nudge": "bound"
     },
+    "pass_flavor": "You get the words out before he lifts the tome. His pencil moves once, unhurried, and something in your rank quietly recalibrates.",
     "fail": {},
     "note": "Honest, permanent, and the rank never comes back. Most players will not use this until the second time concealment fails.\n"
    },
@@ -1127,10 +1300,12 @@ window.CARDS = [
     "pass": {
      "heat": -1
     },
+    "pass_flavor": "He goes over the usual ground and doesn't linger anywhere he shouldn't.",
     "fail": {
      "heat": 1,
      "flag": "marks_noted"
     },
+    "fail_flavor": "His thumb catches on the new one before you can angle away. He says nothing. He doesn't need to \u2014 the twine changes colour under his hand.",
     "note": "concealment = 1 + (beacon_standing>=4) + cowl - normalcy_strain - marks_noted. The second unregistered mark is where it bites. Failure is +1, not +2, on purpose: at +2 an over-marked keeper reaches Censure in three mornings with no play in between, which turns the game's central tension into a countdown. At +1 he has about a week to find the peals for a cowl, earn the rank, or go to the podium and attest \u2014 three real outs, all of them costly.\n"
    },
    {
@@ -1139,9 +1314,11 @@ window.CARDS = [
     "pass": {
      "flag": "guard_owes_gossip"
     },
+    "pass_flavor": "He wants to hear it, and for the length of the telling forgets to look anywhere but your face.",
     "fail": {
      "heat": 1
     },
+    "fail_flavor": "He isn't interested in gossip today. The look he gives you costs more than the one you were trying to avoid.",
     "note": "you actually know dock gossip. That is what trust buys here."
    },
    {
@@ -1151,10 +1328,12 @@ window.CARDS = [
      "flag": "kept_it_through",
      "tether_nudge": "away"
     },
+    "pass_flavor": "It stays still against your hip the whole time, and you don't breathe out until you're three steps past the podium.",
     "fail": {
      "heat": 3,
      "flag": "marks_noted"
-    }
+    },
+    "fail_flavor": "You feel it shift in the cloth as he leans in, and for one full second you are certain he heard it too."
    }
   ],
   "source": "cards/spine/pool.yaml"
@@ -1199,10 +1378,12 @@ window.CARDS = [
     "pass": {
      "world_flag": "new_recensor"
     },
+    "pass_flavor": "He doesn't linger on you any longer than he lingers on anyone else in the queue.",
     "fail": {
      "heat": 1,
      "world_flag": "new_recensor"
-    }
+    },
+    "fail_flavor": "He doesn't buy it. Nothing dramatic \u2014 just a longer look than the others got, and a mark you don't see him make."
    },
    {
     "text": "Ask after the old one by name.",
@@ -1288,10 +1469,12 @@ window.CARDS = [
      "flag": "reached_disc",
      "axis_nudge": "awake"
     },
+    "pass_flavor": "The tower hums back something that isn't an echo. Peter doesn't notice. You do, and you don't tell him.",
     "fail": {
      "flag_clear": "peter_bond",
      "entrainment": 1
-    }
+    },
+    "fail_flavor": "Your tone doesn't drift so much as give out. Peter catches your eye like you've embarrassed them both."
    },
    {
     "text": "Ride it with your hand flat on the wall the whole way.",
@@ -1334,9 +1517,11 @@ window.CARDS = [
      "heat": 2,
      "axis_nudge": "awake:2"
     },
+    "pass_flavor": "There are eleven. All eleven stop mid-volume, mid-sentence almost, and none of them have a departure entry anywhere you can find.",
     "fail": {
      "heat": 1
     },
+    "fail_flavor": "You don't know what you're looking for yet, only that you're looking too long, and someone on the stair has noticed the lamp still burning up here.",
     "note": "There are eleven. All eleven stop mid-volume. None of them have a departure entry in the harbour manifest either (HB-002 rhyme).\n"
    },
    {
@@ -1348,9 +1533,11 @@ window.CARDS = [
      "item_remove": "inks",
      "flag": "took_a_rubbing"
     },
+    "pass_flavor": "The rubbing takes the shapes cleanly, too cleanly, like the page wanted a copy made.",
     "fail": {
      "heat": 1
     },
+    "fail_flavor": "You've nothing to take the rubbing with. You stand a moment too long over the open page instead, which is its own kind of evidence.",
     "note": "black pigment is his own scar-ink or the Register's. Same ink."
    }
   ],
@@ -1384,9 +1571,11 @@ window.CARDS = [
      "axis_nudge": "awake:2",
      "heat": 1
     },
+    "pass_flavor": "The counts differ by one. You check a third time, certain of your own arithmetic, and get a third number.",
     "fail": {
      "entrainment": 2
     },
+    "fail_flavor": "You lose count twice and give up on the third door from the top, telling yourself it doesn't matter.",
     "note": "The counts differ by one. Do not resolve which count was wrong. Do not let any later card resolve it either.\n"
    },
    {
@@ -1437,9 +1626,11 @@ window.CARDS = [
      "beacon_standing": -1,
      "tether_nudge": "away"
     },
+    "pass_flavor": "He answers the question a teacher would answer, warmly, and dismisses the class early. Then he waits at the door for you.",
     "fail": {
      "entrainment": 2
     },
+    "fail_flavor": "\"Trust,\" he says, warmly, and dismisses the class before the word finishes doing its work on you.",
     "note": "\"Trust.\" He answers the question a teacher would answer, warmly, and dismisses the class early. Then he waits at the door for you.\n"
    }
   ],
@@ -1479,9 +1670,11 @@ window.CARDS = [
      "dream_thread": 1,
      "axis_nudge": "awake:2"
     },
+    "pass_flavor": "The gap holds the same shape it held yesterday, and the day before. You are certain of it now.",
     "fail": {
      "entrainment": 1
     },
+    "fail_flavor": "You lose the count somewhere before the door, the way you always do, and dress in the dark like any other morning.",
     "note": "Before the stone, he cannot hold the count in his head long enough. The fail branch is not punishment \u2014 it is the shape of not-yet-awake.\n"
    }
   ],
@@ -1519,9 +1712,11 @@ window.CARDS = [
      "firefly_trust": 1,
      "flag": "kitchen_route"
     },
+    "pass_flavor": "He tells you. It costs him something to say it plainly, and you understand you've been handed more than bread.",
     "fail": {
      "flag_clear": "peter_bond"
     },
+    "fail_flavor": "He goes quiet in the particular way that means the question cost him something. He doesn't knock again for a while.",
     "note": "he doesn't lie to you. He just stops knocking for a while."
    },
    {
@@ -1531,9 +1726,11 @@ window.CARDS = [
      "dream_thread": 1,
      "axis_nudge": "awake"
     },
+    "pass_flavor": "His face does nothing, exactly as it always does, and for the first time you're sure that's a choice and not an absence.",
     "fail": {
      "entrainment": 1
-    }
+    },
+    "fail_flavor": "His face does nothing, exactly as it always does, and you can't tell anymore if that's kindness or just Peter."
    }
   ],
   "source": "cards/wake/pool.yaml"
@@ -1579,9 +1776,11 @@ window.CARDS = [
      "dream_thread": 1,
      "axis_nudge": "awake:2"
     },
+    "pass_flavor": "The note holds, and for a few steps the fog gives you back your own footsteps instead of its own.",
     "fail": {
      "entrainment": 1
     },
+    "fail_flavor": "The note doesn't hold. The fog takes it the way it takes everything, and you walk the rest of the way slow, with a hand on the wall.",
     "note": "the trade in miniature. Clarity costs a mark, every time."
    }
   ],
@@ -1655,9 +1854,11 @@ window.CARDS = [
     "pass": {
      "heat": -1
     },
+    "pass_flavor": "You manage it. Neither of them so much as looks up from the tome between them.",
     "fail": {
      "heat": 1
     },
+    "fail_flavor": "Ordinary doesn't come easily this morning. One of them tracks you the whole length of the stair.",
     "note": "The Masquerade check. Being conspicuously awake fails this exactly as hard as being conspicuously entrained \u2014 that is what normalcy_strain is for (mechanics-v0 \u00a72).\n"
    },
    {
@@ -1713,9 +1914,11 @@ window.CARDS = [
      "heat": 1,
      "tether_nudge": "away:2"
     },
+    "pass_flavor": "The drawer gives on the second pull. Your own page is thinner than you expected, and busier.",
     "fail": {
      "heat": 3
     },
+    "fail_flavor": "The drawer sticks, then gives all at once, loud enough that for one very bad second you're certain someone heard.",
     "note": "only the desperate think of this. Desperation unlocking options is characterization through mechanics."
    }
   ],

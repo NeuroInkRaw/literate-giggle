@@ -257,7 +257,11 @@ Cards are YAML. This is a real one, annotated:
     - text: Buy it. (3 peals)
       test: coin >= 3         # deterministic. No dice anywhere in this game.
       pass: { coin: -3, item: godsweed }
+      pass_flavor: He weighs it against nothing in particular and hands it over without meeting your eye.
       fail: {}
+      fail_flavor: Three peals is three more than you have today. He wraps it back with the rest of the catch.
+      # pass_flavor / fail_flavor: continuation prose for a TESTED choice
+      # only — see §5a below. In practice, required on the fail branch.
     - text: Just watch the sorting. The colours of the catch at dawn.
       effect: { pigment: slot_red_gray, axis_nudge: center }   # ungated form
       note: designer intent, never shown to the player
@@ -266,6 +270,19 @@ Cards are YAML. This is a real one, annotated:
 `body_seed` is 2–4 evocative lines. An AI prose layer will eventually render
 from the seed plus current state; for now the seed is displayed as-is. **Where
 a seed exists in Landon's own drafts, his phrasing is kept verbatim.**
+
+### 5a. `pass_flavor` / `fail_flavor` — required on every tested choice
+
+A `test:` choice branches, and the branch needs its own line of continuation
+prose — otherwise the only thing the player sees on a failed test is the
+mechanical notes (or nothing at all). Write one short in-scene sentence per
+branch, same voice as `body_seed`. The build script (`prototype/build.py`)
+warns — doesn't block, but flags — on any tested choice missing `fail_flavor`,
+because a silent gap here is how a whole game's worth of failed rolls ends up
+reading as a system message instead of a story. This was a real bug in the
+first slice: every failed test rendered the literal string "it did not go
+your way," on every card, unconditionally. Fixed by giving `resolveChoice`
+somewhere to look for authored text before it has to fall back to nothing.
 
 ### The complete effect vocabulary
 

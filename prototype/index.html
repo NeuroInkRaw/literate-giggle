@@ -45,6 +45,7 @@
   .beat:first-child { margin-top: 0; border-top: none; padding-top: 0; }
   .chosen { color: var(--ink-dim); font-style: italic; margin: 0; }
   .chosen::before { content: "› "; color: var(--ink-faint); font-style: normal; }
+  .flavor { color: var(--ink); margin: .5rem 0 0; }
   .notes { font-size: .78rem; color: var(--ink-faint); margin: .3rem 0 0;
     font-variant-numeric: tabular-nums; }
   footer { border-top: 1px solid var(--line); background: var(--panel);
@@ -151,11 +152,20 @@ function entry(title, prose) {
   return el;
 }
 
-function outcome(el, choiceText, notes, logEntry) {
+function outcome(el, choiceText, notes, logEntry, flavor) {
   const p = document.createElement('p');
   p.className = 'chosen';
   p.textContent = String(choiceText).replace(/\s+/g, ' ');
   el.appendChild(p);
+  // Continuation prose for a tested choice, in the card's own voice - this is
+  // what replaces a flat pass/fail verdict. Rendered as narration, same as
+  // body_seed, never as a mechanical note.
+  if (flavor) {
+    const f = document.createElement('p');
+    f.className = 'prose flavor';
+    f.textContent = tidy(flavor);
+    el.appendChild(f);
+  }
   // Hard Rule 6: hidden-stat deltas are recorded, never rendered.
   const shown = (notes || []).filter((n) => !n.hidden).map((n) => n.t || n);
   if (shown.length) {
@@ -274,9 +284,7 @@ function presentCard(card, ctx, after) {
       ? `you can try, but: ${ch.test}` : '',
     go: () => {
       const r = resolveChoice(S, card, ch, ctx);
-      const notes = r.notes.slice();
-      if (r.passed === false) notes.unshift({ t: 'it did not go your way' });
-      outcome(el, ch.text, notes, r.entry);
+      outcome(el, ch.text, r.notes, r.entry, r.flavor);
       renderStats();
       after();
     },
@@ -335,9 +343,12 @@ function step() {
         label: ch.text,
         go: () => {
           const r = resolveChoice(S, card, ch, { phase: 'recension' });
-          const notes = r.notes.slice();
-          notes.unshift({ t: r.passed === false ? 'he finds it' : 'he finds nothing' });
-          outcome(el, ch.text, notes, r.entry);
+          // Card-authored flavor wins; otherwise fall back to the podium's
+          // own two stock outcomes, which is the one place a generic line
+          // still fits - it's literally the same guard, every morning.
+          const flavor = r.flavor
+            || (r.passed === false ? 'He finds it.' : 'He finds nothing.');
+          outcome(el, ch.text, r.notes, r.entry, flavor);
           renderStats();
           step();
         },

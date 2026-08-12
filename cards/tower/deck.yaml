@@ -18,7 +18,9 @@
         the tower hums back.
       test: water_voice
       pass: { dream_thread: 1, scarring: 1, flag: reached_disc, axis_nudge: awake }
+      pass_flavor: The tower hums back something that isn't an echo. Peter doesn't notice. You do, and you don't tell him.
       fail: { flag_clear: peter_bond, entrainment: 1 }
+      fail_flavor: Your tone doesn't drift so much as give out. Peter catches your eye like you've embarrassed them both.
     - text: Ride it with your hand flat on the wall the whole way.
       effect: { pigment: blue, entrainment: 1 }
   note: >
@@ -47,14 +49,18 @@
     - text: Look for a keeper whose marks stopped being recorded.
       test: dream_thread >= 2
       pass: { dream_thread: 1, flag: found_the_gap, heat: 2, axis_nudge: "awake:2" }
+      pass_flavor: There are eleven. All eleven stop mid-volume, mid-sentence almost, and none of them have a departure entry anywhere you can find.
       fail: { heat: 1 }
+      fail_flavor: You don't know what you're looking for yet, only that you're looking too long, and someone on the stair has noticed the lamp still burning up here.
       note: >
         There are eleven. All eleven stop mid-volume. None of them have a
         departure entry in the harbour manifest either (HB-002 rhyme).
     - text: Take a rubbing of a page. Black ink, your own hand, folded small.
       test: item_inks
       pass: { pigment: black, heat: 2, item_remove: inks, flag: took_a_rubbing }
+      pass_flavor: The rubbing takes the shapes cleanly, too cleanly, like the page wanted a copy made.
       fail: { heat: 1 }
+      fail_flavor: You've nothing to take the rubbing with. You stand a moment too long over the open page instead, which is its own kind of evidence.
       note: black pigment is his own scar-ink or the Register's. Same ink.
 
 - id: TW-002
@@ -75,7 +81,9 @@
     - text: Count the doors on the way up and again on the way down.
       test: dream_thread >= 2
       pass: { dream_thread: 1, axis_nudge: "awake:2", heat: 1 }
+      pass_flavor: The counts differ by one. You check a third time, certain of your own arithmetic, and get a third number.
       fail: { entrainment: 2 }
+      fail_flavor: You lose count twice and give up on the third door from the top, telling yourself it doesn't matter.
       note: >
         The counts differ by one. Do not resolve which count was wrong.
         Do not let any later card resolve it either.
@@ -104,7 +112,9 @@
     - text: Ask him, in front of them, what the third word is for.
       test: dream_thread >= 3
       pass: { dream_thread: 1, flag: elrich_cornered, heat: 2, beacon_standing: -1, tether_nudge: away }
+      pass_flavor: He answers the question a teacher would answer, warmly, and dismisses the class early. Then he waits at the door for you.
       fail: { entrainment: 2 }
+      fail_flavor: "\"Trust,\" he says, warmly, and dismisses the class before the word finishes doing its work on you."
       note: >
         "Trust." He answers the question a teacher would answer, warmly,
         and dismisses the class early. Then he waits at the door for you.

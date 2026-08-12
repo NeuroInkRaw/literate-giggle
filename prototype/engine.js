@@ -530,6 +530,12 @@ function resolveChoice(s, card, choice, ctx) {
   } else {
     branch = choice.effect;
   }
+  // Authored continuation prose for a tested branch. This is what stands in
+  // for a generic "it did not go your way" - the card says what happened,
+  // in scene, rather than the engine grading the attempt.
+  const flavor = choice.test !== undefined
+    ? (passed ? choice.pass_flavor : choice.fail_flavor) : undefined;
+
   const notes = applyEffects(s, branch, ctx);
   s.seen[card.id] = (s.seen[card.id] || 0) + 1;
   s.lastSeen[card.id] = s.day;
@@ -543,10 +549,11 @@ function resolveChoice(s, card, choice, ctx) {
     choice: String(choice.text).replace(/\s+/g, ' ').trim(),
     test: choice.test,
     passed,
+    flavor,
     notes: notes.filter((n) => !n.hidden).map((n) => n.t),
     hidden: notes.filter((n) => n.hidden).map((n) => n.t),
   });
-  return { passed, notes, entry };
+  return { passed, notes, flavor, entry };
 }
 
 // Called once per day boundary by both the browser loop and simulate.mjs.
@@ -774,6 +781,7 @@ function transcript(s, opts) {
     if (e.test !== undefined && e.passed !== null) {
       L.push(`- test \`${e.test}\` → ${e.passed ? 'passed' : 'FAILED'}`);
     }
+    if (e.flavor) L.push(`  > ${e.flavor}`);
     if (e.notes.length) L.push(`- ${e.notes.join(', ')}`);
     if (o.hidden && e.hidden.length) L.push(`- *(hidden: ${e.hidden.join(', ')})*`);
     if (e.note && e.note.trim()) L.push(`- **note:** ${e.note.trim()}`);

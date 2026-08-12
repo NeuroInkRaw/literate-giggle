@@ -26,7 +26,9 @@
     - text: Practice your voice on the water, like the old days.
       test: water_voice
       pass: { dream_thread: 1, axis_nudge: awake }
+      pass_flavor: The old shape of it is still there, under the years. The water gives back something close to an answer.
       fail: { unlock: SL-007 }
+      fail_flavor: Nothing answers. You feel the old shape of the lesson you never finished, and it needles you the rest of the walk back.
     - text: Help the two fishermen drag their boat past the tideline.
       effect: { firefly_trust: 1 }
   note: >
@@ -54,7 +56,9 @@
     - text: Listen to the second arrival. Not the first — the second.
       test: dream_thread >= 1
       pass: { dream_thread: 1, entrainment: 1, axis_nudge: "awake:2" }
+      pass_flavor: There it is — a second sound, laid just behind the first, like the water saying the same thing twice for someone slow.
       fail: { entrainment: 2 }
+      fail_flavor: There is no second arrival. Just the one sound, ordinary, and the fog closing back over where you were listening.
     - text: Back up the stair. That's enough of that.
       effect: { axis_nudge: center }
 
@@ -79,7 +83,9 @@
     - text: Watch it and go. Five minutes is not a crime.
       test: beacon_standing >= 3
       pass: { pigment: red }
+      pass_flavor: Nobody times a keeper of your standing. You watch the match-light and go, unaccounted for and unbothered.
       fail: { pigment: red, heat: 1 }
+      fail_flavor: Someone notes the hour on you anyway. Five minutes, it turns out, is still five minutes to the wrong person.
       note: rank buys the right to be unaccounted for. Below it, you're watched.
     - text: Don't stop. There's a rota.
       effect: { beacon_standing: 1, entrainment: 1, tether_nudge: bound }
@@ -99,14 +105,18 @@
     - text: Buy it. (3 peals)
       test: coin >= 3
       pass: { coin: -3, item: godsweed }
+      pass_flavor: He weighs it against nothing in particular and hands it over without meeting your eye.
       fail: {}
+      fail_flavor: Three peals is three more than you have today. He wraps it back with the rest of the catch.
       note: >
         A third sleep type, found not bought, no one tells you what it
         does. Elrich's pipe is "oddly shaped" for a reason.
     - text: Ask him where it grows.
       test: firefly_trust >= 3
       pass: { flag: weed_shallows, firefly_trust: 1 }
+      pass_flavor: He tells you, in four words, and goes back to sorting like the conversation never happened.
       fail: {}
+      fail_flavor: He looks through you, same as always, and goes back to sorting.
       note: >
         Fail is silent — he looks through you. The mute fishermen are a
         wall, and the wall is the tutorial for how trust works here.
@@ -115,3 +125,28 @@
   note: >
     Deck cards should be USABLE at any state but DEEPEN with state.
     Never lock the whole card; lock the best choice.
+
+- id: SH-003
+  title: What the Charts Call It
+  deck: shore
+  type: texture
+  prereqs: {}
+  weight: 6
+  repeatable: true
+  body_seed: >
+    A dead sailor's chart case, washed up and dried out on a flat
+    rock, the paper inside gone soft but legible. Someone marked the
+    crescent in a hand that wasn't guessing.
+  choices:
+    - text: Read the name they gave it.
+      effect: { pigment: white, axis_nudge: awake }
+      note: >
+        PROPOSAL — unratified lore, see design/naming-proposals-v1.md
+        "New proposal: outside perspective." A chart annotation is a
+        natural second, external name to sit alongside "the Croon,"
+        distinguished by whose word it is — a navigator's hazard note,
+        not a sailor's shorthand. Specific wording is Landon's call.
+    - text: Take the chart case. Somebody paid for that ink.
+      effect: { coin: 2 }
+    - text: Leave it for the tide to finish.
+      effect: { axis_nudge: center }

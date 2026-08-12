@@ -51,7 +51,9 @@
     - text: Ask the old one why they always stop at the threshold.
       test: firefly_trust >= 2
       pass: { firefly_trust: 1, dream_thread: 1, flag: threshold_answer }
+      pass_flavor: "\"It's warmer out here,\" she says, and looks at you like she's decided something about you by asking."
       fail: { firefly_trust: -1 }
+      fail_flavor: She looks at you the way she looks at the tower — politely, and from a distance she has no intention of closing.
       note: >
         She says: "It's warmer out here." It is not warmer out there.
         Do not have anyone correct her.
@@ -79,7 +81,9 @@
     - text: Look up your own page while no one is behind you.
       test: heat <= 2
       pass: { flag: read_own_record, dream_thread: 1, axis_nudge: awake }
+      pass_flavor: Your own page, in someone else's hand. Thinner than you'd have guessed, and colder to read than to live.
       fail: { heat: 2 }
+      fail_flavor: A boot in the corridor. You close the drawer before you've found your name and stand very straight when the Recensor rounds the corner.
       note: >
         The pages before yours go back generations. Bodies annotated,
         indexed, cross-referenced. Never comment on what that implies.
@@ -108,7 +112,9 @@
     - text: Work out what it is actually burning.
       test: dream_thread >= 2
       pass: { dream_thread: 1, axis_nudge: "awake:2", heat: 1 }
+      pass_flavor: The figures resolve into something, at last, that is not oil. You set the pencil down and don't pick it back up.
       fail: { entrainment: 1 }
+      fail_flavor: The figures sit in front of you and refuse to add up to anything you can hold onto. You copy them forward instead, like everyone does.
       note: >
         Never state the answer. He arrives at a quantity that is not oil
         and the card ends on him putting the pencil down.
