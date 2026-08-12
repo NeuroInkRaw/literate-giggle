@@ -1,0 +1,88 @@
+# Dream pool — draws only on natural sleep, only when dream_thread >= 1.
+# Not a free-window deck (mechanics-v0 §6).
+
+- id: DR-001
+  title: The Long Room
+  pool: dream
+  type: texture
+  prereqs: {}
+  weight: 12
+  repeatable: true
+  body_seed: >
+    The room is long and everyone you have ever seen is in it, doing
+    nothing, facing the same way. Lazar is here. Peter is here. The
+    fishermen are here and in here they talk. Nobody looks at you
+    because nobody in here looks at anybody.
+  state_prose:
+    dream_thread_3: >
+      The room is long and everyone is in it, facing the same way, and
+      tonight you understand that the way they are facing is not a
+      direction in the room. You have been standing in the same posture
+      for what you now understand to be years.
+  choices:
+    - text: Stand where you stand. It is restful.
+      effect: { entrainment: 1 }
+    - text: Turn around. See what facing the other way is like.
+      effect: { dream_thread: 1, axis_nudge: awake, heat: 1 }
+      note: >
+        Heat on waking. He shouted. Someone in the corridor heard it and
+        the corridor is Vigil property.
+    - text: Look at what everyone is facing.
+      test: dream_thread >= 2
+      pass: { dream_thread: 1, axis_nudge: "awake:2" }
+      fail: { entrainment: 2 }
+      note: >
+        HARD RULE 1. There is nothing to see and the card must never
+        imply there was something to see and he missed it. What he gets
+        is the *fact of the direction* — the lean, not the thing leaned at.
+
+- id: SL-009
+  title: Lazar's Eyes
+  pool: dream
+  type: arc
+  prereqs: { dream_thread: ">=2" }
+  weight: 20
+  once_per_run: true
+  body_seed: >
+    Lazar's eyes in the dream are no longer pitch black. They have
+    colour in them. Why do his eyes have colour? Why is Lazar dreaming?
+  choices:
+    - text: Ask him.
+      effect: { dream_thread: 1, heat: 1 }
+    - text: Look at what Lazar is looking at.
+      test: gray_witness
+      pass: { dream_thread: 2, unlock: SL-013 }
+      fail: { dream_thread: 1 }
+    - text: Force yourself awake.
+      effect: { flag: craving, entrainment: 1 }
+  note: >
+    First card of the hidden spine surfacing. Everyone on the island
+    dreams the SAME dream — the towers' broadcast. Lazar dreaming his
+    own dream means something is off its leash.
+
+- id: SL-013
+  title: The Shape Beneath
+  pool: dream
+  type: arc
+  prereqs: { expr: "dream_thread >= 3 and gray_witness" }
+  weight: 30
+  once_per_run: true
+  body_seed: >
+    The dream everyone shares, understood from outside it for the first
+    time. Not a thing seen — a direction everything leans. The fog
+    curves. The coin rings toward it. Your scars are sentences and you
+    finally feel what they are addressed to. The two lights are not
+    warnings. They are a song, and now you know it is a lullaby, and
+    you know what lullabies are for.
+  choices:
+    - text: Look away. Forget. Go back to work.
+      effect: { end_run: keeper }
+    - text: Tell Elrich what you saw.
+      effect: { end_run: waker, dream_thread: 1 }
+    - text: Tell no one. Start counting the stone users.
+      effect: { end_run: warden, dream_thread: 1 }
+  note: >
+    Endgame gate. All three choices are defensible — that's the point.
+    The game never rules on whether the lullaby is mercy or prison.
+    Note there is no fourth option that shows the Sleeper, and there
+    never will be (Hard Rule 1).

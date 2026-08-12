@@ -1,0 +1,117 @@
+# Shore deck — free-window location. The breathing-room deck.
+# Gate choices, not cards (Hard Rule 3).
+
+- id: SL-004
+  title: Shells
+  deck: shore
+  type: texture
+  prereqs: {}
+  weight: 12
+  repeatable: true
+  body_seed: >
+    Stairs that continue forever into the sand. Fishermen who don't
+    speak — some say the Swaddle takes your voice, keepers say the
+    Antiphon avoids quiet boats. Shells drifted here same as you.
+  state_prose:
+    scarring_2: >
+      Stairs that continue forever into the sand. The fishermen don't
+      speak. You roll your sleeves down before the last step without
+      deciding to, which is a thing your hands have learned on their own.
+  choices:
+    - text: Pocket a shell. Talk to it, since no one else here talks.
+      effect: { axis_nudge: center, pigment: gray }
+      note: >
+        Landon's card, and the one that does the most work for the least
+        machinery. The player watches their own scarring climb from here.
+    - text: Practice your voice on the water, like the old days.
+      test: water_voice
+      pass: { dream_thread: 1, axis_nudge: awake }
+      fail: { unlock: SL-007 }
+    - text: Help the two fishermen drag their boat past the tideline.
+      effect: { firefly_trust: 1 }
+  note: >
+    Cheap card, no faction stakes. The corruption meter's mirror.
+
+- id: SH-001
+  title: The Waterline
+  deck: shore
+  type: dread
+  prereqs: {}
+  weight: 8
+  repeatable: true
+  weight_mods:
+    - { if: "entrainment >= 6", mult: 1.5 }
+  body_seed: >
+    Where the Swaddle meets the water there is a line you can stand on,
+    ankle-deep, with fog to the shins and clear air at the shoulder. The
+    sound out here does not behave. It arrives twice.
+  choices:
+    - text: Stand in it until your feet go numb. Take the white.
+      effect: { pigment: white, entrainment: 2 }
+      note: >
+        White is only obtainable here and always costs entrainment (§8).
+        The painting's most beautiful colour is the one that sedates him.
+    - text: Listen to the second arrival. Not the first — the second.
+      test: dream_thread >= 1
+      pass: { dream_thread: 1, entrainment: 1, axis_nudge: "awake:2" }
+      fail: { entrainment: 2 }
+    - text: Back up the stair. That's enough of that.
+      effect: { axis_nudge: center }
+
+- id: SH-002
+  title: The Sun Going Down Behind the Vigil
+  deck: shore
+  type: relief
+  prereqs: {}
+  weight: 10
+  repeatable: true
+  body_seed: >
+    From the fourth stair the tower stands in front of the sun for about
+    a quarter hour a day and the whole crescent goes the colour of a
+    struck match. Nobody watches it. There is a rota, and this is not on it.
+  choices:
+    - text: Watch the whole quarter hour. Be late for something.
+      effect: { pigment: red, beacon_standing: -1, axis_nudge: center }
+      note: >
+        Idle choices carry state (§8). Watching the sunset instead of
+        working isn't wasted — it's paint, and it costs rank, and that
+        trade is the thesis of the whole ending engine.
+    - text: Watch it and go. Five minutes is not a crime.
+      test: beacon_standing >= 3
+      pass: { pigment: red }
+      fail: { pigment: red, heat: 1 }
+      note: rank buys the right to be unaccounted for. Below it, you're watched.
+    - text: Don't stop. There's a rota.
+      effect: { beacon_standing: 1, entrainment: 1, tether_nudge: bound }
+
+- id: SH-004
+  title: Godsweed
+  deck: shore
+  type: complication
+  prereqs: {}
+  weight: 9
+  repeatable: true
+  body_seed: >
+    One of the silent fishermen has laid his catch on the sand to
+    sort: sea bass, gray urchins — and a coil of godsweed, dark and
+    slick, set apart from the rest like it might complain.
+  choices:
+    - text: Buy it. (3 peals)
+      test: coin >= 3
+      pass: { coin: -3, item: godsweed }
+      fail: {}
+      note: >
+        A third sleep type, found not bought, no one tells you what it
+        does. Elrich's pipe is "oddly shaped" for a reason.
+    - text: Ask him where it grows.
+      test: firefly_trust >= 3
+      pass: { flag: weed_shallows, firefly_trust: 1 }
+      fail: {}
+      note: >
+        Fail is silent — he looks through you. The mute fishermen are a
+        wall, and the wall is the tutorial for how trust works here.
+    - text: Just watch the sorting. The colours of the catch at dawn.
+      effect: { pigment: slot_red_gray, axis_nudge: center }
+  note: >
+    Deck cards should be USABLE at any state but DEEPEN with state.
+    Never lock the whole card; lock the best choice.

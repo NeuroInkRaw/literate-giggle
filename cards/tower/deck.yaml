@@ -1,0 +1,110 @@
+# Tower deck — the Vigil's strata. Altitude = secrecy = age (§7).
+
+- id: SL-003
+  title: The Disc
+  deck: tower
+  type: arc
+  prereqs: { employed: true }
+  weight: 12
+  repeatable: true
+  body_seed: >
+    Shining disc inset in the floor, matte black walls, the building's
+    hum funneling into it. Deep rumble from two throats, walls humming
+    back. Centuries-old shattered stained glass sliding past.
+  choices:
+    - text: Hold the tone with Peter.
+      effect: { flag: reached_disc, beacon_standing: 1, entrainment: 1 }
+    - text: Let your tone drift — just slightly — and listen to what
+        the tower hums back.
+      test: water_voice
+      pass: { dream_thread: 1, scarring: 1, flag: reached_disc, axis_nudge: awake }
+      fail: { flag_clear: peter_bond, entrainment: 1 }
+    - text: Ride it with your hand flat on the wall the whole way.
+      effect: { pigment: blue, entrainment: 1 }
+  note: >
+    The first card that teaches the player the towers RESPOND. The
+    elevator is a conversation.
+
+- id: TW-001
+  title: The Archive Floor
+  deck: tower
+  type: arc
+  prereqs: { expr: "beacon_standing >= 4 and (croy_met or asked_about_guard or read_own_record)" }
+  weight: 14
+  repeatable: true
+  body_seed: >
+    Registers of Marks, floor to ceiling, bound in the same twine, going
+    back further than the Vigil's own founding date on the plaque
+    downstairs. Every one of them is a body, described precisely, in the
+    same six or seven shapes.
+  choices:
+    - text: Find the oldest one that still has a legible hand.
+      effect: { dream_thread: 1, heat: 1, tether_nudge: away }
+      note: >
+        The marks in the oldest volume match the marks in this year's
+        volume. Not similar. The same six or seven shapes, in the same
+        order of appearance on the body. Never say the word "alphabet."
+    - text: Look for a keeper whose marks stopped being recorded.
+      test: dream_thread >= 2
+      pass: { dream_thread: 1, flag: found_the_gap, heat: 2, axis_nudge: "awake:2" }
+      fail: { heat: 1 }
+      note: >
+        There are eleven. All eleven stop mid-volume. None of them have a
+        departure entry in the harbour manifest either (HB-002 rhyme).
+    - text: Take a rubbing of a page. Black ink, your own hand, folded small.
+      test: item_inks
+      pass: { pigment: black, heat: 2, item_remove: inks, flag: took_a_rubbing }
+      fail: { heat: 1 }
+      note: black pigment is his own scar-ink or the Register's. Same ink.
+
+- id: TW-002
+  title: The Short Doors
+  deck: tower
+  type: arc
+  prereqs: { beacon_standing: ">=6" }
+  weight: 10
+  repeatable: true
+  body_seed: >
+    Two dead floors between the archive and the teaching floor. Sealed
+    eras. Scaffolding left standing, shattered stained glass swept into
+    a corner sixty years ago and never carried down. The doors here are
+    four feet high and there are a great many of them.
+  choices:
+    - text: Walk the corridor at escort pace. Look straight ahead.
+      effect: { beacon_standing: 1, entrainment: 2, tether_nudge: bound }
+    - text: Count the doors on the way up and again on the way down.
+      test: dream_thread >= 2
+      pass: { dream_thread: 1, axis_nudge: "awake:2", heat: 1 }
+      fail: { entrainment: 2 }
+      note: >
+        The counts differ by one. Do not resolve which count was wrong.
+        Do not let any later card resolve it either.
+    - text: Put your palm on the glass in the corner. Just to see the blue.
+      effect: { pigment: blue, scarring: 1 }
+
+- id: TW-003
+  title: Elrich's Teaching Floor
+  deck: tower
+  type: arc
+  prereqs: { expr: "beacon_standing >= 4 or elrich_obliged" }
+  weight: 11
+  repeatable: true
+  body_seed: >
+    Chalk, water bowls, six Postulants with their shoes off and their
+    eyes shut. "Focus, find, and trust." He teaches the same three words
+    he taught you, in the same order, and they still work.
+  choices:
+    - text: Sit at the back and take the lesson again.
+      effect: { beacon_standing: 1, entrainment: 1, axis_nudge: center }
+    - text: Watch the Postulants' hands instead of listening.
+      effect: { dream_thread: 1, firefly_trust: 1 }
+      note: >
+        The youngest already has knuckle-marks. Six weeks in. Elrich
+        sees you see it, and finishes the lesson.
+    - text: Ask him, in front of them, what the third word is for.
+      test: dream_thread >= 3
+      pass: { dream_thread: 1, flag: elrich_cornered, heat: 2, beacon_standing: -1, tether_nudge: away }
+      fail: { entrainment: 2 }
+      note: >
+        "Trust." He answers the question a teacher would answer, warmly,
+        and dismisses the class early. Then he waits at the door for you.

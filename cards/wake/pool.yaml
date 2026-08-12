@@ -1,0 +1,176 @@
+# Wake pool — one draw at the top of every day.
+# Target mix per SCHEMA.md: ~60% texture/relief, ~40% state-gated.
+# Naming per design/naming-proposals-v1.md (UNRATIFIED).
+
+- id: WK-001
+  title: The Bell Before the Bell
+  pool: wake
+  type: texture
+  prereqs: {}
+  weight: 12
+  repeatable: true
+  body_seed: >
+    There is a bell, and then there is the sound the room makes just
+    before it — the pitcher on the sill going quiet, the floor deciding.
+    You are awake before the Hush is rung. You are always awake before it.
+  state_prose:
+    dream_thread_2: >
+      There is a bell, and then there is the sound the room makes just
+      before it. You have started counting the gap. It is the same gap
+      every morning, to the breath, and nothing in a stone building
+      should be that punctual.
+  choices:
+    - text: Lie still until the bell actually rings.
+      effect: { entrainment: 1, axis_nudge: entrained }
+      note: the cheapest possible way to lose ground. Doing nothing is a choice.
+    - text: Get up in the gap. Dress in the dark.
+      effect: { axis_nudge: awake }
+    - text: Count it. See if it is the same as yesterday.
+      test: dream_thread >= 1
+      pass: { dream_thread: 1, axis_nudge: "awake:2" }
+      fail: { entrainment: 1 }
+      note: >
+        Before the stone, he cannot hold the count in his head long enough.
+        The fail branch is not punishment — it is the shape of not-yet-awake.
+
+- id: WK-002
+  title: Peter's Knock
+  pool: wake
+  type: relief
+  prereqs: {}
+  weight: 10
+  repeatable: true
+  weight_mods:
+    - { if: "peter_bond", mult: 1.4 }
+  body_seed: >
+    Two knuckles, a pause, one more. Peter has knocked like that since
+    you were both Postulants sleeping on the disc-chamber floor. He has
+    bread. He always has bread and never says where from.
+  choices:
+    - text: Eat with him. Walk down together.
+      effect: { flag: peter_bond, axis_nudge: center, heat: -1 }
+      note: >
+        Peter is the run's one reliable heat sink. Making him load-bearing
+        is the point — every later card that strains him costs real safety.
+    - text: Ask where the bread comes from.
+      test: firefly_trust >= 2
+      pass: { firefly_trust: 1, flag: kitchen_route }
+      fail: { flag_clear: peter_bond }
+      note: he doesn't lie to you. He just stops knocking for a while.
+    - text: Tell him you slept badly. Watch his face do nothing.
+      test: dream_thread >= 2
+      pass: { dream_thread: 1, axis_nudge: awake }
+      fail: { entrainment: 1 }
+
+- id: WK-003
+  title: The Swaddle Came In
+  pool: wake
+  type: texture
+  prereqs: {}
+  weight: 11
+  repeatable: true
+  weight_mods:
+    - { if: "entrainment >= 7", mult: 1.6 }
+  body_seed: >
+    Fog to the second stair. The gate is a rumour of a gate. Sound arrives
+    late and from the wrong side, so the whole island spends the morning
+    slightly out of step with itself, and no one mentions it.
+  state_prose:
+    entrainment_high: >
+      Fog to the second stair, and it is restful, the way a hand over the
+      eyes is restful. Sound arrives late. You find you do not mind
+      waiting for it.
+  choices:
+    - text: Walk it slowly. Let the day start late.
+      effect: { entrainment: 1, pigment: white }
+      note: >
+        White pigment is the fog and only the fog (§8). Every white costs
+        entrainment. The player will notice this eventually and it should
+        feel like a bad bargain they keep making.
+    - text: Walk it fast, with a hand on the wall.
+      effect: { axis_nudge: awake }
+    - text: Hum against it, the way Elrich showed you.
+      test: water_voice
+      pass: { scarring: 1, dream_thread: 1, axis_nudge: "awake:2" }
+      fail: { entrainment: 1 }
+      note: the trade in miniature. Clarity costs a mark, every time.
+
+- id: WK-004
+  title: Something You Said in Your Sleep
+  pool: wake
+  type: dread
+  prereqs: { dream_thread: ">=1" }
+  weight: 9
+  repeatable: true
+  weight_mods:
+    - { if: "peter_bond", mult: 1.5 }
+  body_seed: >
+    Peter is careful about it, which is how you know it was bad. "You were
+    talking. Not words." He does the thing with his mouth that means he
+    would like to be finished with this conversation.
+  choices:
+    - text: Laugh it off. Ask what you owe him for the discretion.
+      effect: { heat: -1, flag: owes_peter }
+    - text: Ask him to say it back to you. The sounds, exactly.
+      effect: { dream_thread: 1, entrainment: -1, flag_clear: peter_bond }
+      note: >
+        He can. That is the horror — a man with no ear repeating a phrase
+        pitch-perfect. Never explain it. He just gets it right and is
+        upset about it and neither of you says why.
+    - text: Tell him everyone talks. Change the subject to the Recension.
+      effect: { entrainment: 1, axis_nudge: entrained }
+
+- id: WK-005
+  title: The Hush Rung Twice
+  pool: wake
+  type: dread
+  prereqs: { heat: ">=2" }
+  weight: 10
+  repeatable: true
+  weight_mods:
+    - { if: "heat >= 4", mult: 2.0 }
+  body_seed: >
+    Curfew rung at dawn, which it is not for. Two Keepers Attested at the
+    stair-head with the Register open between them, not reading it,
+    holding it — the way you hold a thing so someone can see you have it.
+  choices:
+    - text: Walk past at the ordinary speed. Ordinary is a skill.
+      test: normalcy_strain <= 1
+      pass: { heat: -1 }
+      fail: { heat: 1 }
+      note: >
+        The Masquerade check. Being conspicuously awake fails this exactly
+        as hard as being conspicuously entrained — that is what
+        normalcy_strain is for (mechanics-v0 §2).
+    - text: Stop and ask them what the second bell was for.
+      effect: { heat: 1, flag: asked_about_bell, axis_nudge: awake }
+    - text: Take the long way. Lose the morning to it.
+      effect: { heat: -1, entrainment: 1 }
+
+- id: WK-007
+  title: The Guard Didn't Come
+  pool: wake
+  type: state_gated_relief
+  prereqs: { heat: ">=2", day: ">=10" }
+  weight: 14
+  once_per_run: true
+  body_seed: >
+    Peter's knock, the walk, the gate. The podium stands empty. No
+    tome, no twine, no bored voice. Other keepers file past it like
+    it's furniture. Peter shrugs — "Day off, lucky us."
+  choices:
+    - text: Lucky us. Walk in.
+      effect: { flag: audit_gap_ignored }
+    - text: Ask the gatehouse where he is.
+      effect: { flag: asked_about_guard, unlock: TW-001 }
+    - text: Use the gap. The podium's tome drawer is right there.
+      test: heat >= 3
+      pass: { flag: read_own_record, dream_thread: 1, heat: 1, tether_nudge: "away:2" }
+      fail: { heat: 3 }
+      note: only the desperate think of this. Desperation unlocking options
+            is characterization through mechanics.
+  note: >
+    The routine only stops when something upstream changed. Never
+    explain what. Tomorrow either the same guard returns and says
+    nothing, or a new guard is there and knows the record too well.
+    (SP-002 is the "new guard" resolution.)

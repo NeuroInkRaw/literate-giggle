@@ -1,0 +1,151 @@
+# Market deck — Shade Market and the outskirts. Fireflies, Croy, contraband.
+
+- id: SL-005
+  title: The Fireflies' Pilgrimage
+  deck: market
+  type: texture
+  prereqs: {}
+  weight: 12
+  repeatable: true
+  body_seed: >
+    Merchants who must stay close. They make their pilgrimage daily to
+    the tower's skirts, sell their wares, and cannot leave. They call
+    keepers priests. You are not priests.
+  state_prose:
+    scarring_4: >
+      They make their pilgrimage daily to the tower's skirts and today
+      they make way for you. Not politely. The way water makes way. One
+      of them touches the Annotation at your brow and thanks you for
+      something you have not done.
+  choices:
+    - text: Let them believe it. Bless a cart.
+      effect: { firefly_trust: 1, entrainment: 1 }
+    - text: Tell one the truth — you're workers, nothing more.
+      test: firefly_trust >= 2
+      pass: { firefly_trust: 2, tether_nudge: away, unlock: MK-001 }
+      fail: { firefly_trust: -2 }
+      note: below trust 2 you broke something they needed and got nothing for it.
+    - text: Ask why they can't leave. Really ask.
+      test: dream_thread >= 1
+      pass: { dream_thread: 1, axis_nudge: awake }
+      fail: { entrainment: 1 }
+      note: the answer only lands if you've already slept clean.
+
+- id: SL-006
+  title: Croy's Table
+  deck: market
+  type: arc
+  prereqs: { croy_met: false }
+  weight: 14
+  once_per_run: true
+  body_seed: >
+    Rafters shedding dust, a mob forming around a cracked table. Silver
+    hands, silver rings, a shot glass raised to silence the room.
+    "Someone's paying this tab no matter who wins nor loses."
+  choices:
+    - text: Bet on the stranger with the silver hands. (6 peals)
+      test: coin >= 6
+      pass: { coin: 12, flag: croy_met, entrainment: 2 }
+      fail: {}
+    - text: Bet on Ludvar, the local champion. (6 peals)
+      test: coin >= 6
+      pass: { coin: -6, firefly_trust: 1, flag: croy_met, entrainment: 2 }
+      fail: {}
+    - text: Watch his hands instead of the game.
+      test: heat >= 1
+      pass: { flag: [croy_met, croy_knows_you_saw], dream_thread: 1, tether_nudge: away }
+      fail: { flag: croy_met }
+      note: you know what hiding looks like. That is the only qualification.
+  note: >
+    Croy reads the tower as "trying to build much more than a
+    lighthouse." He is the player's skeptic-lens until §6.2 is decided.
+
+- id: SL-008
+  title: The Gray Rider
+  deck: market
+  type: arc
+  prereqs: { expr: "wf_gray_abroad and not gray_witness" }
+  weight: 18
+  once_per_run: true
+  body_seed: >
+    A grasshopper the size of the square. Visible waves of sound
+    pummel the crowd unconscious. A gray figure walks down invisible
+    steps into the alchemist's shop and is gone in a breath. Your
+    friends said gray wizards were a story to keep you from the woods.
+  choices:
+    - text: Stay conscious — hum against the wave.
+      test: water_voice
+      pass: { flag: gray_witness, dream_thread: 1, scarring: 1, pigment: gray, tether_nudge: "away:2" }
+      fail: { coin: -6, entrainment: 2 }
+    - text: Drop. Play dead with the rest.
+      effect: { pigment: gray, entrainment: 1 }
+    - text: Follow it, after it leaves.
+      test: heat <= 2
+      pass: { flag: [gray_witness, followed_the_gray], heat: 2, pigment: gray, dream_thread: 1 }
+      fail: { heat: 2 }
+      note: only if you can afford to be seen running.
+  note: >
+    They use the island's magic unbound by registration. They are what
+    keepers could be off the leash. Don't explain this in prose — let it
+    sit. Gray pigment enters the palette here and nowhere else that is
+    this cheap.
+
+- id: SL-010
+  title: The Room Nearest the Light
+  deck: market
+  type: arc
+  prereqs: { expr: "croy_met or coin >= 25" }
+  weight: 12
+  once_per_run: true
+  body_seed: >
+    "Closest room you'll get to the lighthouse without being damn near
+    inside it." Orbs dropped one by one into the blue bowl — harmonic
+    ringing that envelops thought. Ships rocking, women singing, waves
+    crashing. Memories from dreams you haven't had.
+  choices:
+    - text: Let the ringing take you. Listen all the way down.
+      effect: { coin_all: true, dream_thread: 1, entrainment: 4, axis_nudge: "entrained:2" }
+    - text: Break eye contact with the bowl. Pay and go up. (3 peals)
+      test: dream_thread >= 1
+      pass: { coin: -3, flag: took_the_room, axis_nudge: awake }
+      fail: { coin: -3, flag: took_the_room, entrainment: 3, dream_thread: 1 }
+      note: clean sleepers can resist. Everyone else pays twice.
+    - text: Ask the innkeeper why the bowl sings.
+      effect: { flag: innkeeper_thread, firefly_trust: 1 }
+  note: >
+    The currency itself entrains. The economy is part of the organism.
+    This card makes the player distrust their own coin.
+
+- id: MK-001
+  title: The Borrowed Light
+  deck: market
+  type: complication
+  prereqs: {}
+  weight: 9
+  repeatable: true
+  weight_mods:
+    - { if: "pigment_total >= 2", mult: 1.5 }
+  body_seed: >
+    Undershade Provisions sells lamp oil, twine, salt fish, and — behind
+    the salt fish, not hidden so much as unmentioned — pots of ground
+    colour and a stack of stretched canvas nobody has asked about.
+  choices:
+    - text: Buy inks and a canvas. (25 peals)
+      test: coin >= 25
+      pass: { coin: -25, item: inks, heat: 1 }
+      fail: {}
+      note: >
+        Contraband, and no enforcer could tell you why. Unsanctioned
+        attention is unsanctioned (§8). The heat is real and unexplained.
+    - text: Ask the shopkeeper who else buys them.
+      test: firefly_trust >= 2
+      pass: { firefly_trust: 1, flag: other_painters, dream_thread: 1 }
+      fail: { heat: 1 }
+      note: >
+        There are three names. She will not say them. She says "one of
+        them stopped," and moves the salt fish back.
+    - text: Buy a cowl instead. Practical. Grey. Hooded. (10 peals)
+      test: coin >= 10
+      pass: { coin: -10, item: cowl }
+      fail: {}
+      note: +1 concealment at the Recension. The Masquerade, purchased.
