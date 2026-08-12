@@ -383,9 +383,15 @@ const NUMERIC = ['beacon_standing', 'chorus_standing', 'scarring',
 
 function asList(v) { return Array.isArray(v) ? v : [v]; }
 
+// Hard Rule 6: dream_thread is never shown to the player as a number - and a
+// delta is a number. Effect notes for these keys are recorded for the run
+// transcript and the debug panel, and never rendered in play.
+const HIDDEN_KEYS = ['dream_thread', 'entrainment'];
+
 function applyEffects(s, fx, ctx) {
   if (!fx) return [];
   const notes = [];
+  const say = (t, hidden) => notes.push({ t, hidden: !!hidden });
   const bump = (k, n) => {
     if (!n) return;
     const [lo, hi] = TUNING.ranges[k] || [-999, 999];
@@ -409,17 +415,19 @@ function applyEffects(s, fx, ctx) {
     }
 
     s[k] = clamp(before + n, lo, hi);
-    if (s[k] !== before) notes.push(`${k} ${s[k] > before ? '+' : ''}${s[k] - before}`);
+    if (s[k] !== before) {
+      say(`${k} ${s[k] > before ? '+' : ''}${s[k] - before}`, HIDDEN_KEYS.includes(k));
+    }
   };
 
   for (const [key, val] of Object.entries(fx)) {
     if (NUMERIC.includes(key)) { bump(key, val); continue; }
     switch (key) {
       case 'register_sync':
-        if (val) { s.registered_scarring = s.scarring; notes.push('register amended'); }
+        if (val) { s.registered_scarring = s.scarring; say('register amended'); }
         break;
       case 'coin_all':
-        if (val && s.coin) { notes.push(`coin -${s.coin}`); s.coin = 0; }
+        if (val && s.coin) { say(`coin -${s.coin}`); s.coin = 0; }
         break;
       case 'axis_nudge': {
         const [dir, n] = String(val).split(':');
@@ -449,18 +457,18 @@ function applyEffects(s, fx, ctx) {
           s.pigments[p] = (s.pigments[p] || 0) + 1;
           s.pigmentGainedToday += 1;
           s.lastPigmentGain = s.day;
-          notes.push(`${p} pigment`);
+          say(`${p} pigment`);
         });
         break;
       }
       case 'item':
         asList(val).forEach((i) => {
           s.items[i] = i === 'sleepstone' ? TUNING.stoneCharges : true;
-          notes.push(`gained ${i}`);
+          say(`gained ${i}`);
         });
         break;
       case 'item_remove':
-        asList(val).forEach((i) => { delete s.items[i]; notes.push(`lost ${i}`); });
+        asList(val).forEach((i) => { delete s.items[i]; say(`lost ${i}`); });
         break;
       case 'flag':
         asList(val).forEach((f) => { s.flags[f] = true; });
@@ -477,7 +485,7 @@ function applyEffects(s, fx, ctx) {
       case 'seen_by':
         // §2: the observing faction sees you aid the other side.
         bump(val === 'chorus' ? 'chorus_standing' : 'beacon_standing', -2);
-        notes.push('you were seen');
+        say('you were seen');
         break;
       case 'end_run':
         s.ended = { family: val, cause: 'choice' };
@@ -487,6 +495,31 @@ function applyEffects(s, fx, ctx) {
     }
   }
   return notes;
+}
+
+// ---------------------------------------------------------------------------
+// The run log. Every decision the player makes gets one entry, with room for
+// a note they write afterwards. This is what the end-of-run transcript is
+// built from - see `transcript()`.
+// ---------------------------------------------------------------------------
+
+function ledgerRow(s) {
+  return {
+    day: s.day,
+    standing: s.beacon_standing, heat: s.heat,
+    scarring: s.scarring, registered: s.registered_scarring,
+    trust: s.firefly_trust, coin: s.coin,
+    thread: s.dream_thread, entrainment: s.entrainment,
+    lucidity: lucidity(s), tether: tether(s),
+  };
+}
+
+function logBeat(s, beat) {
+  const entry = Object.assign({ note: '', notes: [], hidden: [] }, beat, {
+    day: s.day, after: ledgerRow(s),
+  });
+  s.log.push(entry);
+  return entry;
 }
 
 function resolveChoice(s, card, choice, ctx) {
@@ -503,7 +536,17 @@ function resolveChoice(s, card, choice, ctx) {
   // The Register's verdict gates today's promotion (TUNING.standingNeedsClean).
   if (card.id === 'SL-001') s.recensionClean = passed !== false;
   checkMenace(s);
-  return { passed, notes };
+  const entry = logBeat(s, {
+    phase: (ctx && ctx.phase) || card.pool || card.deck || '?',
+    id: card.id,
+    title: card.title,
+    choice: String(choice.text).replace(/\s+/g, ' ').trim(),
+    test: choice.test,
+    passed,
+    notes: notes.filter((n) => !n.hidden).map((n) => n.t),
+    hidden: notes.filter((n) => n.hidden).map((n) => n.t),
+  });
+  return { passed, notes, entry };
 }
 
 // Called once per day boundary by both the browser loop and simulate.mjs.
@@ -642,6 +685,10 @@ function sleepOptions(s) {
 
 function doSleep(s, key) {
   const notes = [];
+  const hidden = [];
+  const soak = (fx) => applyEffects(s, fx, null)
+    .forEach((n) => (n.hidden ? hidden : notes).push(n.t));
+
   if (key === 'stone') {
     s.items.sleepstone -= 1;
     if (s.items.sleepstone <= 0) {
@@ -651,26 +698,123 @@ function doSleep(s, key) {
     }
     // §2: dream_thread 1 IS "used the stone". It sets the stage directly, but
     // must still start the settle clock or stage 2 opens the very next day.
-    if (s.dream_thread < 1) { s.dream_thread = 1; s.lastThreadRise = s.day; }
-    applyEffects(s, { entrainment: TUNING.stoneRelief }, null);
+    if (s.dream_thread < 1) {
+      s.dream_thread = 1; s.lastThreadRise = s.day; hidden.push('dream_thread +1');
+    }
+    soak({ entrainment: TUNING.stoneRelief });
     notes.push('you did not dream');
   } else if (key === 'godsweed') {
     delete s.items.godsweed;
     s.godsweedNights += 1;
-    applyEffects(s, { entrainment: TUNING.godsweedRelief }, null);
+    soak({ entrainment: TUNING.godsweedRelief });
     if (s.godsweedNights % TUNING.godsweedThreadEvery === 0) {
-      applyEffects(s, { dream_thread: 1 }, null);
+      soak({ dream_thread: 1 });
     }
     notes.push('smoke, and then nothing you can account for');
   } else {
-    applyEffects(s, { entrainment: TUNING.naturalSleepCost(s) }, null);
+    soak({ entrainment: TUNING.naturalSleepCost(s) });
   }
   checkMenace(s);
-  return notes;
+  const label = { stone: 'the stone', godsweed: 'godsweed', natural: 'natural sleep' }[key];
+  const entry = logBeat(s, {
+    phase: 'sleep', id: '-', title: 'Sleep', choice: label,
+    passed: null, notes, hidden,
+  });
+  return { notes, entry };
 }
 
 function shouldDream(s, key) {
   return key === 'natural' && s.dream_thread >= 1;
+}
+
+// ---------------------------------------------------------------------------
+// Transcript. A run, written out for reading afterwards and for pasting into
+// an AI alongside design/ai-briefing.md. Markdown, deliberately plain.
+// ---------------------------------------------------------------------------
+
+function transcript(s, opts) {
+  const o = Object.assign({ hidden: true }, opts || {});
+  const L = [];
+  const ep = s.ended ? epilogue(s) : null;
+  const lastDay = s.ended ? s.day - 1 : s.day;
+  const held = PIGMENTS.filter((p) => s.pigments[p]);
+
+  L.push('# The Two Lighthouses — run transcript');
+  L.push('');
+  L.push(s.ended
+    ? `Ended day ${lastDay} · **${ep.family}** · cause: ${s.ended.cause} · ${rankOf(s)}`
+    : `In progress — day ${s.day} · ${rankOf(s)}`);
+  L.push(`Marks: ${SCAR_BODY[s.scarring]} (registered: ${SCAR_BODY[s.registered_scarring]})`
+    + ` · Pigments: ${held.length ? held.join(', ') : 'none'} · ${s.coin} peals`);
+  L.push(`Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`);
+  L.push('');
+  L.push('> Paste this after `design/ai-briefing.md` when asking another model');
+  L.push('> to read the run. The briefing explains every stat and constant.');
+  L.push('');
+
+  const withNotes = s.log.filter((e) => e.note && e.note.trim());
+  if (withNotes.length) {
+    L.push('## What I wrote down while playing');
+    L.push('');
+    withNotes.forEach((e) => {
+      L.push(`- **Day ${e.day}, ${e.title}** — chose *${e.choice}*`);
+      L.push(`  > ${e.note.trim().replace(/\n+/g, '\n  > ')}`);
+    });
+    L.push('');
+  }
+
+  L.push('## The run, decision by decision');
+  L.push('');
+  let day = null;
+  s.log.forEach((e) => {
+    if (e.day !== day) { day = e.day; L.push(`### Day ${day}`); L.push(''); }
+    const head = e.id === '-' ? e.title : `${e.title} \`${e.id}\``;
+    L.push(`**${e.phase}** — ${head}`);
+    L.push(`- chose: ${e.choice}`);
+    if (e.test !== undefined && e.passed !== null) {
+      L.push(`- test \`${e.test}\` → ${e.passed ? 'passed' : 'FAILED'}`);
+    }
+    if (e.notes.length) L.push(`- ${e.notes.join(', ')}`);
+    if (o.hidden && e.hidden.length) L.push(`- *(hidden: ${e.hidden.join(', ')})*`);
+    if (e.note && e.note.trim()) L.push(`- **note:** ${e.note.trim()}`);
+    L.push('');
+  });
+
+  if (o.hidden) {
+    L.push('## Designer\'s ledger');
+    L.push('');
+    L.push('Hidden stats per decision. Reading this while playing spoils the');
+    L.push('thing the game is doing — it is here for balance work.');
+    L.push('');
+    L.push('| day | phase | stand | heat | scar/reg | trust | coin | thread | entrain | lucid | tether |');
+    L.push('|--:|---|--:|--:|:-:|--:|--:|--:|--:|--:|--:|');
+    let seenDay = null;
+    s.log.forEach((e) => {
+      const a = e.after;
+      if (a.day === seenDay && e.phase !== 'sleep') return;   // one row a day, plus sleep
+      seenDay = a.day;
+      L.push(`| ${a.day} | ${e.phase} | ${a.standing} | ${a.heat} |`
+        + ` ${a.scarring}/${a.registered} | ${a.trust} | ${a.coin} |`
+        + ` ${a.thread} | ${a.entrainment} | ${a.lucidity} | ${a.tether} |`);
+    });
+    L.push('');
+  }
+
+  if (ep) {
+    L.push('## Ending');
+    L.push('');
+    L.push(`**${ep.family}** (${s.ended.cause})`);
+    L.push('');
+    ep.text.forEach((p) => { L.push(p); L.push(''); });
+  }
+
+  L.push('## Cards this run never showed me');
+  L.push('');
+  const unseen = window.CARDS.filter((c) => !s.seen[c.id])
+    .map((c) => `${c.id} ${c.title}`);
+  L.push(unseen.length ? unseen.join(' · ') : 'none — every card came up.');
+  L.push('');
+  return L.join('\n');
 }
 
 // ---------------------------------------------------------------------------

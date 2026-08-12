@@ -74,6 +74,20 @@
   .ending h2 { color: var(--warm); font-size: 1.05rem; letter-spacing: .1em;
     text-transform: uppercase; }
   .ending p { margin: 0 0 1rem; }
+  .notewrap { margin-top: .45rem; }
+  button.notebtn { background: none; border: none; padding: 0; font: inherit;
+    font-size: .74rem; letter-spacing: .06em; color: var(--ink-faint);
+    cursor: pointer; text-decoration: underline dotted; }
+  button.notebtn:hover { color: var(--warm); }
+  textarea.notebox { display: block; width: 100%; margin-top: .4rem;
+    background: #100f0c; color: var(--ink); border: 1px solid var(--line);
+    border-radius: 2px; padding: .5rem .6rem; font: inherit; font-size: .88rem;
+    line-height: 1.5; resize: vertical; }
+  textarea.notebox:focus { outline: none; border-color: var(--warm); }
+  .toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+    background: var(--panel); border: 1px solid var(--warm); color: var(--ink);
+    padding: .5rem .9rem; border-radius: 2px; font-size: .82rem; z-index: 9;
+    max-width: 32rem; }
 </style>
 </head>
 <body>
@@ -92,6 +106,8 @@
   <p class="prompt" id="prompt"></p>
   <div id="choices"></div>
   <div class="bar">
+    <button id="copyLog">copy transcript</button>
+    <button id="saveLog">download transcript</button>
     <button id="dbgToggle">debug panel</button>
     <button id="restart">restart run</button>
   </div>
@@ -132,19 +148,63 @@ function entry(title, prose) {
   return el;
 }
 
-function outcome(el, choiceText, notes) {
+function outcome(el, choiceText, notes, logEntry) {
   const p = document.createElement('p');
   p.className = 'chosen';
   p.textContent = String(choiceText).replace(/\s+/g, ' ');
   el.appendChild(p);
-  if (notes && notes.length) {
+  // Hard Rule 6: hidden-stat deltas are recorded, never rendered.
+  const shown = (notes || []).filter((n) => !n.hidden).map((n) => n.t || n);
+  if (shown.length) {
     const n = document.createElement('p');
     n.className = 'notes';
-    n.textContent = notes.join(' · ');
+    n.textContent = shown.join(' · ');
     el.appendChild(n);
   }
+  if (logEntry) attachNote(el, logEntry);
   scroll();
 }
+
+// An optional note on any decision, written after the fact. Kept out of the
+// way until asked for: the game should not feel like homework.
+function attachNote(el, logEntry) {
+  const wrap = document.createElement('div');
+  wrap.className = 'notewrap';
+  const btn = document.createElement('button');
+  btn.className = 'notebtn';
+  btn.textContent = logEntry.note ? 'edit note' : '+ note';
+  const ta = document.createElement('textarea');
+  ta.className = 'notebox';
+  ta.rows = 2;
+  ta.placeholder = 'Why did you pick that? What did you expect? '
+    + 'Anything that felt wrong. (Saved into the transcript.)';
+  ta.value = logEntry.note || '';
+  ta.hidden = true;
+  ta.addEventListener('input', () => {
+    logEntry.note = ta.value;
+    btn.textContent = ta.value.trim() ? 'edit note' : '+ note';
+    lastNoteBox = ta;
+  });
+  btn.onclick = () => {
+    ta.hidden = !ta.hidden;
+    if (!ta.hidden) { ta.focus(); lastNoteBox = ta; }
+  };
+  wrap.append(btn, ta);
+  el.appendChild(wrap);
+  lastNoteTarget = { btn, ta };
+}
+
+// N opens a note on the decision you just made, without reaching for a mouse.
+let lastNoteTarget = null, lastNoteBox = null;
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'n' && e.key !== 'N') return;
+  if (/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) return;
+  if (!lastNoteTarget) return;
+  e.preventDefault();
+  lastNoteTarget.ta.hidden = false;
+  lastNoteTarget.ta.focus();
+  scroll();
+});
 
 function scroll() {
   const m = document.querySelector('main');
@@ -212,8 +272,8 @@ function presentCard(card, ctx, after) {
     go: () => {
       const r = resolveChoice(S, card, ch, ctx);
       const notes = r.notes.slice();
-      if (r.passed === false) notes.unshift('it did not go your way');
-      outcome(el, ch.text, notes);
+      if (r.passed === false) notes.unshift({ t: 'it did not go your way' });
+      outcome(el, ch.text, notes, r.entry);
       renderStats();
       after();
     },
@@ -245,13 +305,13 @@ function step() {
   if (b.t === 'spine') {
     const card = pendingSpine(S)[0];
     if (!card) return step();
-    return presentCard(card, {}, step);
+    return presentCard(card, { phase: 'spine' }, step);
   }
 
   if (b.t === 'wake') {
     const card = draw(S, 'wake');
     if (!card) return nothingHappens('the morning', step);
-    return presentCard(card, {}, step);
+    return presentCard(card, { phase: 'wake' }, step);
   }
 
   if (b.t === 'recension') {
@@ -271,10 +331,10 @@ function step() {
       .map((ch) => ({
         label: ch.text,
         go: () => {
-          const r = resolveChoice(S, card, ch, {});
+          const r = resolveChoice(S, card, ch, { phase: 'recension' });
           const notes = r.notes.slice();
-          notes.unshift(r.passed === false ? 'he finds it' : 'he finds nothing');
-          outcome(el, ch.text, notes);
+          notes.unshift({ t: r.passed === false ? 'he finds it' : 'he finds nothing' });
+          outcome(el, ch.text, notes, r.entry);
           renderStats();
           step();
         },
@@ -286,7 +346,7 @@ function step() {
     S.coin += TUNING.dutyPay;
     const card = draw(S, 'duty');
     if (!card) return nothingHappens('the shift', step);
-    return presentCard(card, {}, step);
+    return presentCard(card, { phase: 'duty' }, step);
   }
 
   if (b.t === 'free') {
@@ -294,9 +354,13 @@ function step() {
       DECKS.map((d) => ({
         label: DECK_LABELS[d],
         go: () => {
+          logBeat(S, {
+            phase: `free window ${b.slot}`, id: '-', title: 'Where to spend the hour',
+            choice: DECK_LABELS[d], passed: null,
+          });
           const card = draw(S, d);
           if (!card) return nothingHappens(DECK_LABELS[d].toLowerCase(), step);
-          presentCard(card, { slot: b.slot }, step);
+          presentCard(card, { slot: b.slot, phase: d }, step);
         },
       })));
   }
@@ -308,12 +372,12 @@ function step() {
         enabled: o.enabled,
         go: () => {
           const el = entry('', sleepProse(o.key));
-          const notes = doSleep(S, o.key);
-          outcome(el, o.label, notes);
+          const r = doSleep(S, o.key);
+          outcome(el, o.label, r.notes.map((n) => ({ t: n })), r.entry);
           renderStats();
           if (shouldDream(S, o.key)) {
             const d = draw(S, 'dream');
-            if (d) return presentCard(d, {}, endDay);
+            if (d) return presentCard(d, { phase: 'dream' }, endDay);
           }
           ask('', [{ label: 'Sleep.', go: endDay }]);
         },
@@ -361,8 +425,20 @@ function finishedIfEnded() {
   journal.appendChild(summary);
   scroll();
 
-  ask('', [{ label: 'Begin again.', go: boot }]);
+  endChoices();
   return true;
+}
+
+// Re-offered rather than re-rendered: calling finishedIfEnded again would
+// append a second copy of the epilogue.
+function endChoices() {
+  ask('', [
+    {
+      label: 'Copy the transcript — every decision, and your notes.',
+      go: () => { $('copyLog').click(); endChoices(); },
+    },
+    { label: 'Begin again.', go: boot },
+  ]);
 }
 
 // -------------------------------------------------------------------- boot
@@ -378,11 +454,59 @@ function boot() {
   ask('', [{ label: 'Begin.', go: startDay }]);
 }
 
+// ------------------------------------------------------------------ export
+
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3600);
+}
+
+function runFilename() {
+  const d = new Date().toISOString().slice(0, 10);
+  const tag = S.ended ? endingFamily(S) : 'inprogress';
+  return `two-lighthouses-run-${d}-day${S.day}-${tag}.md`;
+}
+
+$('copyLog').onclick = async () => {
+  const text = transcript(S);
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Transcript copied. Paste it after design/ai-briefing.md.');
+  } catch (err) {
+    // clipboard is blocked on file:// in some browsers - fall back to a
+    // selectable textarea so the transcript is never trapped in the page.
+    const ta = document.createElement('textarea');
+    ta.className = 'notebox';
+    ta.rows = 12;
+    ta.value = text;
+    const box = entry('Transcript', 'Copy blocked by the browser — select all in the box below.');
+    box.appendChild(ta);
+    ta.select();
+    toast('Could not reach the clipboard. Transcript printed below instead.');
+  }
+};
+
+$('saveLog').onclick = () => {
+  const blob = new Blob([transcript(S)], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = runFilename();
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Saved ' + a.download);
+};
+
 $('dbgToggle').onclick = () => {
   $('debug').classList.toggle('on');
   renderDebug();
 };
-$('restart').onclick = boot;
+$('restart').onclick = () => {
+  if (S && S.log.length && !confirm('Restart? The current transcript is lost unless you copied it.')) return;
+  boot();
+};
 
 boot();
 </script>

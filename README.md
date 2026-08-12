@@ -54,6 +54,23 @@ card or the UI**, or the downloadable file will be stale. build.py also validate
 deck cards (Hard Rule 3), and `day` prereqs outside the spine (Hard Rule 4) all
 fail the build.
 
+## Taking a run somewhere else
+
+While playing, every decision can carry a note — the `+ note` link under any
+resolved card, or just press `N` after choosing. Notes are optional and saved
+into the transcript.
+
+At any point (and at the end of a run) **copy transcript** puts the whole run on
+the clipboard: every decision, every test that passed or failed, your notes, a
+hidden-stat ledger for balance work, and the list of cards that never came up.
+**download transcript** saves the same thing as a Markdown file.
+
+`design/ai-briefing.md` is the companion piece — a self-contained primer to
+paste into a fresh AI conversation before a transcript. It carries the Hard
+Rules, the full state vector, the card format, every tuning dial and what
+direction it moves, and a plain-English tour of the code. It is written so the
+model never has to read this repo.
+
 ## Two documents that are proposals, not canon
 
 - `design/mechanics-v0.md` — the numbers and closed vocabularies the design doc

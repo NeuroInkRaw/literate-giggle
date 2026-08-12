@@ -10,6 +10,9 @@ T8. SL-001..013 extracted from design §3 into deck files as full YAML,
     with the ad-hoc effect keys normalized (mechanics-v0 §10).
 T10. Naming pass proposed.                     design/naming-proposals-v1.md
 
+Per-decision notes + run transcript export + design/ai-briefing.md
+    (a self-contained primer for handing a run to another model).
+
 Also delivered, not on the original list:
 - design/mechanics-v0.md — the rulings layer (state ranges, ending regions,
   audit rules, sleep table, closed effect vocabulary, rate limiters).
