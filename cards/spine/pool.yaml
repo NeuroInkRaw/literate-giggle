@@ -1,0 +1,131 @@
+# Spine — the Recension (fires every employed morning) plus the thin
+# scheduled beats. Hard Rule 4 caps this at 3-5 beats per run; there are
+# three. `day` is a legal prereq HERE and nowhere else (mechanics-v0 §9).
+
+- id: SL-001
+  title: The Morning Recension
+  pool: spine
+  type: spine
+  prereqs: { employed: true }
+  weight: 0            # never drawn; fired directly by the loop
+  repeatable: true
+  body_seed: >
+    Guard at the podium, leather tome bound in twine, bookmarks by
+    keeper. Disrobe. He checks your arcanic scars against the record —
+    twice over. "And the forehead to boot."
+  state_prose:
+    clean: >
+      Guard at the podium, tome bound in twine, bookmarks by keeper.
+      Disrobe. He finds what the book says he will find, in the order
+      the book says it, and is bored by all of it.
+    marks_noted: >
+      He has put a second bookmark in your page. He did not do that in
+      front of you, and he does not mention it, and it is a different
+      colour twine from the first.
+  choices:
+    - text: Stand still. Let him look.
+      test: unregistered == 0
+      pass: { heat: -1 }
+      fail: { heat: 1, flag: marks_noted }
+      note: >
+        The clean pass. This is the only routine heat decay in the game
+        (§2: "decays 1 per audit passed").
+    - text: Attest the new marks. Say them out loud before he finds them.
+      test: unregistered >= 1
+      pass: { register_sync: true, beacon_standing: -1, heat: -1, tether_nudge: bound }
+      fail: {}
+      note: >
+        Honest, permanent, and the rank never comes back. Most players
+        will not use this until the second time concealment fails.
+    - text: Keep your arms where he expects them.
+      test: unregistered <= concealment
+      pass: { heat: -1 }
+      fail: { heat: 1, flag: marks_noted }
+      note: >
+        concealment = 1 + (beacon_standing>=4) + cowl - normalcy_strain
+        - marks_noted. The second unregistered mark is where it bites.
+        Failure is +1, not +2, on purpose: at +2 an over-marked keeper
+        reaches Censure in three mornings with no play in between, which
+        turns the game's central tension into a countdown. At +1 he has
+        about a week to find the peals for a cowl, earn the rank, or go
+        to the podium and attest — three real outs, all of them costly.
+    - text: Mention the commotion at the docks.
+      test: firefly_trust >= 2
+      pass: { flag: guard_owes_gossip }
+      fail: { heat: 1 }
+      note: you actually know dock gossip. That is what trust buys here.
+    - text: The stone is in your robe pocket. Right now.
+      test: "stone_on_person and unregistered <= concealment"
+      pass: { flag: kept_it_through, tether_nudge: away }
+      fail: { heat: 3, flag: marks_noted }
+
+- id: SP-001
+  title: A Gray Abroad
+  pool: spine
+  type: spine
+  prereqs: { day: ">=3" }
+  weight: 0
+  once_per_run: true
+  body_seed: >
+    Word at the gate, passed along the queue the way weather is passed
+    along: something came through the market district before dawn and
+    the alchemist has not opened his shutters since.
+  choices:
+    - text: File it away and go to work.
+      effect: { world_flag: gray_abroad }
+  note: >
+    Pure enabler — puts SL-008 into the market deck. One choice on
+    purpose: the spine schedules, it does not adjudicate.
+
+- id: SP-002
+  title: The New Recensor
+  pool: spine
+  type: spine
+  prereqs: { expr: "day >= 18 or audit_gap_ignored or asked_about_guard" }
+  weight: 0
+  once_per_run: true
+  body_seed: >
+    There is a different man at the podium and he has already found your
+    page before you reach it. He does not ask your name. The twine on
+    the tome is new and the bookmarks are in a different order, and
+    every keeper in the queue has gone quiet in the same second.
+  choices:
+    - text: Present yourself as though nothing has changed.
+      test: normalcy_strain <= 1
+      pass: { world_flag: new_recensor }
+      fail: { heat: 1, world_flag: new_recensor }
+    - text: Ask after the old one by name.
+      effect: { heat: 1, world_flag: new_recensor, flag: asked_after_him }
+      note: >
+        He answers pleasantly and the answer is a transfer and a floor
+        number. TW-001's eleven stopped volumes are the rhyme. Never join
+        them for the player.
+  note: >
+    The pay-off half of WK-007. The routine resumed; it is simply not
+    the same routine, and nobody will ever say what changed upstream.
+
+- id: SP-003
+  title: The Hush at the Wrong Hour
+  pool: spine
+  type: spine
+  prereqs: { day: ">=30" }
+  weight: 0
+  once_per_run: true
+  body_seed: >
+    Curfew rings at four in the afternoon. It rings for a long time. On
+    the far side of the water the Antiphon answers it, which the
+    Antiphon has never once done in your lifetime, and then both stop
+    together as though something had been agreed.
+  choices:
+    - text: Go inside, like everyone else on the crescent.
+      effect: { world_flag: hush_wrong_hour, entrainment: 2, tether_nudge: bound }
+    - text: Stay in the square and listen to the whole of it.
+      effect: { world_flag: hush_wrong_hour, dream_thread: 1, heat: 1, axis_nudge: awake }
+    - text: Watch the fireflies instead of the towers.
+      effect: { world_flag: hush_wrong_hour, firefly_trust: 1, dream_thread: 1 }
+      note: >
+        They are not frightened. They are relieved. Do not explain this
+        and do not have any later card explain it either.
+  note: >
+    Late beat. Sets world_flag: hush_wrong_hour, which reweights the
+    decks toward dread for the remainder of the run (see engine TUNING).

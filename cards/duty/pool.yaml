@@ -1,0 +1,114 @@
+# Duty pool — one draw per shift, only while the `employed` flag holds.
+# Pays 4 peals a day regardless of draw (mechanics-v0 §5).
+
+- id: DU-001
+  title: The Lamp Rota
+  pool: duty
+  type: texture
+  prereqs: {}
+  weight: 12
+  repeatable: true
+  body_seed: >
+    Six hours of trimming, and the lamp does not need trimming. It has
+    never needed trimming. The rota exists, so the rota is walked, and
+    the brass gets brighter than brass has any business getting.
+  choices:
+    - text: Walk the rota. Let the day pass through you.
+      effect: { beacon_standing: 1, entrainment: 1, tether_nudge: bound }
+      note: >
+        The purest expression of the game's economy. Standing is not
+        earned by achievement; it is earned by attendance. Every point of
+        rank is a point of sedation and the card never says so.
+    - text: Trim it badly on purpose, to see if anything notices.
+      effect: { heat: 1, dream_thread: 1, axis_nudge: awake, tether_nudge: away }
+      note: >
+        Something notices. Not the Vigil — the light. Prose only, never
+        confirmed, never repeated in the same words twice.
+    - text: Spend the shift at the window with the blue of it.
+      effect: { pigment: blue, beacon_standing: -1 }
+
+- id: DU-002
+  title: Tribute at the Kitchen Door
+  pool: duty
+  type: complication
+  prereqs: {}
+  weight: 10
+  repeatable: true
+  weight_mods:
+    - { if: "firefly_trust >= 3", mult: 1.4 }
+  body_seed: >
+    The fireflies bring their tithe up the west stair and set it down
+    without being asked to. Fish, oil, a jar of something. They do not
+    come inside. They have never once come inside.
+  choices:
+    - text: Take the tithe. Sign the book. That is the job.
+      effect: { heat: -1, firefly_trust: -1 }
+    - text: Carry the crates in yourself so they don't have to wait.
+      effect: { firefly_trust: 2, seen_by: beacon }
+      note: >
+        The crossover rule made small and domestic — the Vigil sees you
+        treat the yield as people, and it costs rank. No one says anything.
+    - text: Ask the old one why they always stop at the threshold.
+      test: firefly_trust >= 2
+      pass: { firefly_trust: 1, dream_thread: 1, flag: threshold_answer }
+      fail: { firefly_trust: -1 }
+      note: >
+        She says: "It's warmer out here." It is not warmer out there.
+        Do not have anyone correct her.
+
+- id: DU-003
+  title: Standing the Podium
+  pool: duty
+  type: complication
+  prereqs: { beacon_standing: ">=3" }
+  weight: 9
+  repeatable: true
+  body_seed: >
+    They put you on the Recensor's side of the podium for a shift. The
+    twine, the bookmarks, the little pencil on its string. From here the
+    queue of keepers is just backs of necks and rolled sleeves.
+  choices:
+    - text: Do it properly. Check every mark against every line.
+      effect: { beacon_standing: 1, heat: -1, tether_nudge: "bound:2" }
+    - text: Wave through the one with the fresh black at his collar.
+      effect: { flag: owed_a_boon, heat: 1, firefly_trust: 1 }
+      note: >
+        A boon is the second currency. He will pay it and the game will
+        never make it explicit that it is a debt system, because the
+        keepers wouldn't either.
+    - text: Look up your own page while no one is behind you.
+      test: heat <= 2
+      pass: { flag: read_own_record, dream_thread: 1, axis_nudge: awake }
+      fail: { heat: 2 }
+      note: >
+        The pages before yours go back generations. Bodies annotated,
+        indexed, cross-referenced. Never comment on what that implies.
+
+- id: DU-004
+  title: The Oil Ledger Doesn't Balance
+  pool: duty
+  type: dread
+  prereqs: {}
+  weight: 8
+  repeatable: true
+  weight_mods:
+    - { if: "dream_thread >= 2", mult: 1.5 }
+  body_seed: >
+    The lamp burns less oil than the rota says it burns. It has burned
+    less oil than the rota says for as long as the ledger goes back,
+    which is further than the tower is supposed to be old.
+  choices:
+    - text: Copy last quarter's figures forward. Everyone does.
+      effect: { heat: -1, entrainment: 1 }
+    - text: Take the discrepancy to the floor above.
+      effect: { heat: 1, beacon_standing: 1, flag: raised_the_ledger }
+      note: >
+        They thank him. Sincerely. Nothing changes and no one is hiding
+        anything — the not-hiding is the frightening part.
+    - text: Work out what it is actually burning.
+      test: dream_thread >= 2
+      pass: { dream_thread: 1, axis_nudge: "awake:2", heat: 1 }
+      fail: { entrainment: 1 }
+      note: >
+        Never state the answer. He arrives at a quantity that is not oil
+        and the card ends on him putting the pencil down.

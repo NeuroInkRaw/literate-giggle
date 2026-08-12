@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Lighthouses — prototype</title>
+<style>
+  :root {
+    --ink: #ded5c4;
+    --ink-dim: #8e8676;
+    --ink-faint: #5d5749;
+    --ground: #14130f;
+    --panel: #1c1a15;
+    --line: #322e25;
+    --warm: #c9a227;
+    --alarm: #a8503c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 16px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    display: flex; flex-direction: column; height: 100vh;
+  }
+  header {
+    border-bottom: 1px solid var(--line); padding: .7rem 1rem;
+    background: var(--panel); flex: none;
+  }
+  .titlebar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .titlebar h1 { font-size: .95rem; margin: 0; font-weight: normal; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-dim); }
+  .day { font-size: .95rem; color: var(--warm); letter-spacing: .04em; }
+  .stats { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin-top: .5rem;
+    font-size: .8rem; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+  .stats b { color: var(--ink); font-weight: normal; }
+  .stats .hot { color: var(--alarm); }
+  main { flex: 1; overflow-y: auto; padding: 1.4rem 1rem 2rem; }
+  .wrap { max-width: 40rem; margin: 0 auto; }
+  .entry { margin-bottom: 1.9rem; }
+  .entry h2 { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 .5rem; font-weight: normal; }
+  .prose { margin: 0 0 .6rem; }
+  .beat { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 2rem 0 .9rem; border-top: 1px solid var(--line);
+    padding-top: .7rem; }
+  .beat:first-child { margin-top: 0; border-top: none; padding-top: 0; }
+  .chosen { color: var(--ink-dim); font-style: italic; margin: 0; }
+  .chosen::before { content: "› "; color: var(--ink-faint); font-style: normal; }
+  .notes { font-size: .78rem; color: var(--ink-faint); margin: .3rem 0 0;
+    font-variant-numeric: tabular-nums; }
+  footer { border-top: 1px solid var(--line); background: var(--panel);
+    padding: 1rem; flex: none; max-height: 52vh; overflow-y: auto; }
+  .fwrap { max-width: 40rem; margin: 0 auto; }
+  .prompt { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 .7rem; }
+  button.choice {
+    display: block; width: 100%; text-align: left; margin: 0 0 .4rem;
+    background: transparent; color: var(--ink); border: 1px solid var(--line);
+    padding: .6rem .8rem; font: inherit; font-size: .95rem; cursor: pointer;
+    border-radius: 2px; transition: border-color .12s, background .12s;
+  }
+  button.choice:hover:not(:disabled) { border-color: var(--warm); background: #211e17; }
+  button.choice:disabled { color: var(--ink-faint); cursor: not-allowed; border-style: dashed; }
+  button.choice .req { display: block; font-size: .74rem; color: var(--ink-faint);
+    letter-spacing: .04em; margin-top: .2rem; }
+  .bar { display: flex; gap: .8rem; align-items: center; margin-top: .8rem;
+    font-size: .74rem; color: var(--ink-faint); }
+  .bar button { background: none; border: none; color: var(--ink-faint);
+    font: inherit; cursor: pointer; text-decoration: underline dotted; padding: 0; }
+  .bar button:hover { color: var(--ink); }
+  #debug { display: none; margin-top: .7rem; padding: .6rem .8rem; border: 1px dashed var(--line);
+    font-size: .76rem; color: var(--ink-dim); font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.5; }
+  #debug.on { display: block; }
+  .ending h2 { color: var(--warm); font-size: 1.05rem; letter-spacing: .1em;
+    text-transform: uppercase; }
+  .ending p { margin: 0 0 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="titlebar">
+    <h1>The Two Lighthouses</h1>
+    <span class="day" id="day"></span>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main><div class="wrap" id="journal"></div></main>
+
+<footer><div class="fwrap">
+  <p class="prompt" id="prompt"></p>
+  <div id="choices"></div>
+  <div class="bar">
+    <button id="dbgToggle">debug panel</button>
+    <button id="restart">restart run</button>
+  </div>
+  <div id="debug"></div>
+</div></footer>
+
+<script src="cards.js"></script>
+<script src="engine.js"></script>
+<script>
+'use strict';
+
+let S, queue;
+
+const $ = (id) => document.getElementById(id);
+const journal = $('journal');
+
+function esc(t) {
+  return String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+}
+function tidy(t) { return esc(String(t || '').replace(/\s+/g, ' ').trim()); }
+
+// ---------------------------------------------------------------- rendering
+
+function beat(label) {
+  const el = document.createElement('p');
+  el.className = 'beat';
+  el.textContent = label;
+  journal.appendChild(el);
+  scroll();
+}
+
+function entry(title, prose) {
+  const el = document.createElement('div');
+  el.className = 'entry';
+  el.innerHTML = `${title ? `<h2>${esc(title)}</h2>` : ''}<p class="prose">${tidy(prose)}</p>`;
+  journal.appendChild(el);
+  scroll();
+  return el;
+}
+
+function outcome(el, choiceText, notes) {
+  const p = document.createElement('p');
+  p.className = 'chosen';
+  p.textContent = String(choiceText).replace(/\s+/g, ' ');
+  el.appendChild(p);
+  if (notes && notes.length) {
+    const n = document.createElement('p');
+    n.className = 'notes';
+    n.textContent = notes.join(' · ');
+    el.appendChild(n);
+  }
+  scroll();
+}
+
+function scroll() {
+  const m = document.querySelector('main');
+  m.scrollTop = m.scrollHeight;
+}
+
+function renderStats() {
+  $('day').textContent = `Day ${S.day} — ${rankOf(S)}`;
+  const marks = SCAR_BODY[S.scarring];
+  const known = S.flags.knows_the_discrepancy
+    ? ` (registered: ${SCAR_BODY[S.registered_scarring]})` : '';
+  const items = Object.keys(S.items).map((i) =>
+    i === 'sleepstone' ? `stone ×${S.items.sleepstone}` : i);
+  const pig = PIGMENTS.filter((p) => S.pigments[p])
+    .map((p) => `${p}${S.pigments[p] > 1 ? '×' + S.pigments[p] : ''}`);
+  $('stats').innerHTML = [
+    `Vigil <b>${S.beacon_standing}</b>`,
+    `Fireflies <b>${S.firefly_trust}</b>`,
+    `Suspicion <b class="${S.heat >= 3 ? 'hot' : ''}">${S.heat}</b>`,
+    `Marks <b class="${S.scarring >= 4 ? 'hot' : ''}">${marks}</b>${known}`,
+    `<b>${S.coin}</b> peals`,
+    items.length ? `Carrying <b>${items.join(', ')}</b>` : '',
+    pig.length ? `Pigments <b>${pig.join(', ')}</b>` : '',
+  ].filter(Boolean).join('');
+  renderDebug();
+}
+
+function renderDebug() {
+  if (!$('debug').classList.contains('on')) return;
+  const l = lucidity(S), t = tether(S);
+  $('debug').textContent = [
+    `dream_thread  ${S.dream_thread}/4        entrainment  ${S.entrainment}/${TUNING.menace.entrainment}`,
+    `lucidity      ${l >= 0 ? '+' : ''}${l}  (entrained -12 … +12 awake)`,
+    `tether        ${t >= 0 ? '+' : ''}${t}  (pulling away -12 … +12 bound)`,
+    `normalcy_strain ${normalcyStrain(S)}   concealment ${concealment(S)}` +
+      `   unregistered ${unregistered(S)}`,
+    `projected ending: ${endingFamily(S)}`,
+    `flags: ${Object.keys(S.flags).join(' ') || '—'}`,
+    `world: ${Object.keys(S.worldFlags).join(' ') || '—'}`,
+  ].join('\n');
+}
+
+function ask(prompt, options) {
+  $('prompt').textContent = prompt;
+  const box = $('choices');
+  box.innerHTML = '';
+  options.forEach((o) => {
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.disabled = o.enabled === false;
+    b.innerHTML = tidy(o.label) + (o.req ? `<span class="req">${esc(o.req)}</span>` : '');
+    b.onclick = () => { box.innerHTML = ''; $('prompt').textContent = ''; o.go(); };
+    box.appendChild(b);
+  });
+}
+
+// ------------------------------------------------------------------- beats
+
+function presentCard(card, ctx, after) {
+  const el = entry(card.title, proseFor(S, card));
+  const opts = card.choices.map((ch) => ({
+    label: ch.text,
+    req: ch.test !== undefined && !evaluate(ch.test, scopeOf(S))
+      ? `you can try, but: ${ch.test}` : '',
+    go: () => {
+      const r = resolveChoice(S, card, ch, ctx);
+      const notes = r.notes.slice();
+      if (r.passed === false) notes.unshift('it did not go your way');
+      outcome(el, ch.text, notes);
+      renderStats();
+      after();
+    },
+  }));
+  ask('', opts);
+}
+
+function nothingHappens(what, after) {
+  entry('', `Nothing in ${what} asks anything of you today.`);
+  ask('', [{ label: 'Let it be an ordinary hour.', go: after }]);
+}
+
+function startDay() {
+  if (finishedIfEnded()) return;
+  beat(`Day ${S.day}`);
+  queue = [];
+  if (pendingSpine(S).length) queue.push({ t: 'spine' });
+  queue.push({ t: 'wake' });
+  if (S.flags.employed) queue.push({ t: 'recension' }, { t: 'duty' });
+  queue.push({ t: 'free', slot: 1 }, { t: 'free', slot: 2 }, { t: 'sleep' });
+  step();
+}
+
+function step() {
+  if (finishedIfEnded()) return;
+  if (!queue.length) return endDay();
+  const b = queue.shift();
+
+  if (b.t === 'spine') {
+    const card = pendingSpine(S)[0];
+    if (!card) return step();
+    return presentCard(card, {}, step);
+  }
+
+  if (b.t === 'wake') {
+    const card = draw(S, 'wake');
+    if (!card) return nothingHappens('the morning', step);
+    return presentCard(card, {}, step);
+  }
+
+  if (b.t === 'recension') {
+    const card = cardById('SL-001');
+    if (!card || !eligible(S, card)) return step();
+    const el = entry(card.title, proseFor(S, card));
+    const opts = card.choices
+      // The Recension is the one place a choice must not appear when its
+      // premise is false - "attest the new marks" with no new marks is noise.
+      .filter((ch) => {
+        if (ch.test === 'unregistered == 0') return unregistered(S) === 0;
+        if (ch.test === 'unregistered >= 1') return unregistered(S) >= 1;
+        if (ch.test === 'unregistered <= concealment') return unregistered(S) >= 1;
+        if (String(ch.test).includes('stone_on_person')) return !!S.flags.stone_on_person;
+        return true;
+      })
+      .map((ch) => ({
+        label: ch.text,
+        go: () => {
+          const r = resolveChoice(S, card, ch, {});
+          const notes = r.notes.slice();
+          notes.unshift(r.passed === false ? 'he finds it' : 'he finds nothing');
+          outcome(el, ch.text, notes);
+          renderStats();
+          step();
+        },
+      }));
+    return ask('', opts);
+  }
+
+  if (b.t === 'duty') {
+    S.coin += TUNING.dutyPay;
+    const card = draw(S, 'duty');
+    if (!card) return nothingHappens('the shift', step);
+    return presentCard(card, {}, step);
+  }
+
+  if (b.t === 'free') {
+    return ask(b.slot === 1 ? 'The free window — first hour' : 'The free window — second hour',
+      DECKS.map((d) => ({
+        label: DECK_LABELS[d],
+        go: () => {
+          const card = draw(S, d);
+          if (!card) return nothingHappens(DECK_LABELS[d].toLowerCase(), step);
+          presentCard(card, { slot: b.slot }, step);
+        },
+      })));
+  }
+
+  if (b.t === 'sleep') {
+    return ask('The day closes. It closes the same way every day.',
+      sleepOptions(S).map((o) => ({
+        label: o.label,
+        enabled: o.enabled,
+        go: () => {
+          const el = entry('', sleepProse(o.key));
+          const notes = doSleep(S, o.key);
+          outcome(el, o.label, notes);
+          renderStats();
+          if (shouldDream(S, o.key)) {
+            const d = draw(S, 'dream');
+            if (d) return presentCard(d, {}, endDay);
+          }
+          ask('', [{ label: 'Sleep.', go: endDay }]);
+        },
+      })));
+  }
+}
+
+function sleepProse(key) {
+  if (key === 'stone') {
+    return `The stone goes under the tongue and the room goes away cleanly, all
+      at once, the way a lamp goes out. There is nothing in the middle of it.
+      You wake with your hands not hurting.`;
+  }
+  if (key === 'godsweed') {
+    return `It burns slow and low and smells like the underside of a boat. What
+      happens after that is not sleep and it is not the other thing, and in the
+      morning you cannot say which of the two it was more like.`;
+  }
+  return `You lie down like everyone on the crescent lies down, and the night
+    does with you what it does with all of them.`;
+}
+
+function endDay() {
+  advanceDay(S);
+  renderStats();
+  if (finishedIfEnded()) return;
+  startDay();
+}
+
+function finishedIfEnded() {
+  if (!S.ended) return false;
+  const ep = epilogue(S);
+  const el = document.createElement('div');
+  el.className = 'entry ending';
+  el.innerHTML = `<h2>${esc(ep.family)}</h2>` +
+    ep.text.map((p) => `<p>${esc(p)}</p>`).join('');
+  journal.appendChild(el);
+
+  const held = PIGMENTS.filter((p) => S.pigments[p]);
+  const summary = document.createElement('p');
+  summary.className = 'notes';
+  summary.textContent = `Day ${S.day - 1}. ${rankOf(S)}. `
+    + `Marks: ${SCAR_BODY[S.scarring]}. `
+    + `Pigments: ${held.length ? held.join(', ') : 'none'}.`;
+  journal.appendChild(summary);
+  scroll();
+
+  ask('', [{ label: 'Begin again.', go: boot }]);
+  return true;
+}
+
+// -------------------------------------------------------------------- boot
+
+function boot() {
+  S = newState();
+  queue = [];
+  journal.innerHTML = '';
+  entry('', `A keeper of the Vigil, on the crescent they call the Croon, with
+    one opalescent stone that has five nights left in it and twelve peals to
+    his name. The Recension is at seven. It is at seven every morning.`);
+  renderStats();
+  ask('', [{ label: 'Begin.', go: startDay }]);
+}
+
+$('dbgToggle').onclick = () => {
+  $('debug').classList.toggle('on');
+  renderDebug();
+};
+$('restart').onclick = boot;
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+# Haven deck — Draynar's own room. The only square footage the Vigil
+# does not audit, which is why the painting and the stone both live here.
+
+- id: SL-002
+  title: Two More Nights If I'm Lucky
+  deck: haven
+  type: arc
+  prereqs: { has_stone: true }
+  weight: 13
+  repeatable: true
+  weight_mods:
+    - { if: "craving", mult: 1.8 }
+    - { if: "stone_charges <= 2", mult: 1.5 }
+  body_seed: >
+    Spit the opalescent stone into your palm. Body rejuvenated, hands
+    painless for the first time in years. Wrap it in black cloth —
+    hiding it is always the first step, they said.
+  state_prose:
+    stone_low: >
+      Spit the stone into your palm. It is smaller. You have been telling
+      yourself it is not smaller for a week. Two more nights if you're
+      lucky. Wrap it in the black cloth anyway.
+  choices:
+    - text: Keep it on you tomorrow. All day, through the Recension.
+      effect: { flag: stone_on_person }
+      note: >
+        Adds a fourth option to SL-001 and a real risk. Players do this
+        once and never again, which is exactly the right number of times.
+    - text: Leave it wrapped in the floor. Sleep is tonight's problem.
+      effect: { flag_clear: stone_on_person }
+    - text: Sell it. (25 peals)
+      test: firefly_trust >= 3
+      pass: { coin: 25, flag_clear: has_stone, item_remove: sleepstone, heat: 1, entrainment: 2 }
+      fail: {}
+      note: >
+        Needs trust to find a buyer at all. Selling it is the single most
+        consequential economic act in the run and the card is casual about it.
+
+- id: HV-001
+  title: The Mirror
+  deck: haven
+  type: texture
+  prereqs: {}
+  weight: 11
+  repeatable: true
+  weight_mods:
+    - { if: "scarring >= 3", mult: 1.6 }
+  body_seed: >
+    A hand mirror, and the good candle, and the ten minutes it takes to
+    do the inventory properly. Knuckles. Forearms. The one under the
+    ribs that was not there in spring.
+  state_prose:
+    scarring_4: >
+      A hand mirror and the good candle. You do not need the mirror for
+      the new one. You have been able to feel it since the fourth day —
+      the way you can feel a word in your mouth before you say it.
+    dream_thread_3: >
+      A hand mirror, the good candle, the inventory. The shapes repeat.
+      You have known they repeat for some time. Tonight you notice that
+      they repeat in an order, and that you have been reading them from
+      left to right without ever deciding to.
+  choices:
+    - text: Do the inventory. Write nothing down.
+      effect: { axis_nudge: center }
+    - text: Compare it against what the Register says you have.
+      effect: { flag: knows_the_discrepancy }
+      note: >
+        Reveals registered_scarring in the UI. Pure information, no stat
+        change — the player's own bookkeeping, which is the honest form
+        of a Masquerade game's tension.
+    - text: Take ink from the newest one. It gives it up easily.
+      test: scarring >= 3
+      pass: { pigment: black, scarring: 1, heat: 1 }
+      fail: {}
+      note: >
+        Black pigment costs a mark to make. He is painting with the thing
+        that is writing on him and the game never comments.
+
+- id: HV-002
+  title: Making Yellow
+  deck: haven
+  type: relief
+  prereqs: {}
+  weight: 12
+  repeatable: true
+  body_seed: >
+    Yellow is not sold on this island. Yellow is boiled out of gorse
+    flower and urine and patience, over three evenings, in a pot you
+    will have to explain if anyone asks. Nobody asks. Nobody comes up here.
+  choices:
+    - text: Spend the evening on it. Get the yellow.
+      test: item_inks
+      pass: { pigment: yellow, axis_nudge: center, tether_nudge: away }
+      fail: { flag: wants_inks }
+      note: >
+        Made, not found — Landon's line is the template: "I don't know if
+        I have enough yellow for that, I'll have to make some before I
+        come home." Without inks he boils it anyway and has nowhere to
+        put it, which is its own small card.
+    - text: Spend the evening on it and let the Hush go unanswered.
+      test: item_inks
+      pass: { pigment: yellow, heat: 1, entrainment: -1, tether_nudge: "away:2" }
+      fail: { heat: 1, entrainment: -1 }
+      note: >
+        Attention reclaimed is attention withdrawn from the pool. Making
+        art literally reduces entrainment. Never state this anywhere.
+        It works even with nothing to paint on — that is the point.
+    - text: Gather the gorse, at least. It keeps.
+      effect: { axis_nudge: center }
+
+- id: HV-003
+  title: The Window Facing Out
+  deck: haven
+  type: relief
+  prereqs: {}
+  weight: 10
+  repeatable: true
+  body_seed: >
+    The one window in the haven faces away from the tower, which is
+    either an oversight in the building or the reason this room was
+    still free when you were assigned it. On a clear evening you can
+    see about four miles of open water and nothing on it.
+  choices:
+    - text: Sit at it until the light goes.
+      effect: { pigment: red, entrainment: -1, axis_nudge: center }
+    - text: Work out how far four miles is, in hours, in a boat.
+      effect: { tether_nudge: "away:2", flag: measured_the_water }
+    - text: Draw the curtain. Sleep is coming and it is easier in the dark.
+      effect: { entrainment: 1, tether_nudge: bound }

@@ -1,0 +1,113 @@
+# Harbor deck — boats, Elrich, and the arithmetic of who leaves.
+
+- id: SL-007
+  title: Feel the Tone
+  deck: harbor
+  type: arc
+  prereqs: { water_voice: false }
+  weight: 16
+  once_per_run: true
+  body_seed: >
+    "Focus, find, and trust." Bare feet on cold water, lungs full of
+    salt and pipeweed. The water isn't steady like rock — fluctuate
+    with it. Splash, splash, solid.
+  choices:
+    - text: Match the water's pitch.
+      effect: { flag: water_voice, scarring: 1 }
+    - text: Refuse the strain. Your body's marked enough.
+      effect: { flag: elrich_disappointed, axis_nudge: center }
+  note: >
+    THE thematic choice in miniature — every power costs visibility.
+    Elrich is a senior teacher inside the Vigil and the natural candidate
+    for one of the few who know: his pedagogy trains keepers to feed the
+    lullaby without telling them what they are feeding.
+
+- id: HB-001
+  title: The Boats That Don't Speak
+  deck: harbor
+  type: texture
+  prereqs: {}
+  weight: 12
+  repeatable: true
+  body_seed: >
+    Four boats out, four boats back, and not a word across the water in
+    either direction. They work by watching each other's hands. The
+    keepers' explanation is that the Antiphon avoids quiet boats. The
+    fishermen have never offered one.
+  choices:
+    - text: Sit on the bollard and watch the hands until you can read them.
+      effect: { firefly_trust: 1, axis_nudge: center }
+    - text: Take an oar for the afternoon. Say nothing, like them.
+      effect: { firefly_trust: 2, seen_by: beacon }
+    - text: Try it in the other direction — speak, and watch what the water does.
+      test: water_voice
+      pass: { dream_thread: 1, scarring: 1, heat: 1 }
+      fail: { entrainment: 1 }
+      note: >
+        The sound goes out and does not come back. Not muffled — spent.
+        Something takes it. Never say what.
+
+- id: HB-002
+  title: The Manifest
+  deck: harbor
+  type: dread
+  prereqs: {}
+  weight: 9
+  repeatable: true
+  weight_mods:
+    - { if: "tether <= -2", mult: 1.6 }
+    - { if: "dream_thread >= 2", mult: 1.4 }
+  body_seed: >
+    The harbourmaster keeps arrivals in one column and departures in
+    another. Both columns are full. Both columns are in the same hand.
+    Ships do leave — you have watched them leave.
+  choices:
+    - text: Ask what a berth to the mainland costs.
+      effect: { flag: asked_the_price, tether_nudge: "away:2" }
+      note: >
+        He quotes a real number, cheerfully, and writes nothing down.
+        The price is never the obstacle. Do not let any card imply it is.
+    - text: Read back a year. Count the names that appear in both columns.
+      test: dream_thread >= 2
+      pass: { dream_thread: 1, axis_nudge: "awake:2", tether_nudge: away, heat: 1 }
+      fail: { entrainment: 1 }
+      note: >
+        Every departure has a matching arrival within the fortnight.
+        Same hand, same names. He is not falsifying it. That is worse.
+    - text: Buy the harbourmaster a drink and let it alone. (3 peals)
+      test: coin >= 3
+      pass: { coin: -3, firefly_trust: 1, entrainment: 1, axis_nudge: center }
+      fail: {}
+
+- id: HB-003
+  title: Elrich's Pipe
+  deck: harbor
+  type: complication
+  prereqs: {}
+  weight: 10
+  repeatable: true
+  body_seed: >
+    He is on the sea wall with the oddly shaped pipe, the one that is
+    too wide at the bowl and stopped at the stem in a way that no pipe
+    needs to be. He offers you the tobacco pouch, not the pipe.
+  choices:
+    - text: Take the tobacco. Ask him what he packs the other one with.
+      effect: { flag: elrich_curious }
+      note: >
+        He says "an old man's habit" and changes the subject with the
+        competence of a man who has changed this subject before.
+    - text: Give him the godsweed you're carrying.
+      test: item_godsweed
+      pass: { item_remove: godsweed, flag: elrich_obliged, unlock: TW-003 }
+      fail: {}
+      note: >
+        Opens his floor a tier early. He does not ask where you got it,
+        and the not-asking is the whole transaction.
+    - text: Ask him, straight, what the lamp is for.
+      test: dream_thread >= 3
+      pass: { dream_thread: 1, flag: elrich_warned, heat: 2, axis_nudge: "awake:2" }
+      fail: { entrainment: 1 }
+      note: >
+        On fail he gives the doctrinal answer and it is genuinely
+        comforting and the player takes entrainment for being comforted.
+        On pass he does not answer. He asks how you are sleeping.
