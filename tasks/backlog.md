@@ -17,6 +17,16 @@ T14. Fail-branch flavor text (pass_flavor/fail_flavor) authored for all 47
      that was rendering on every failed test in the game. Found via a real
      playtest transcript. build.py now warns (non-fatal) if a new tested
      choice ships without fail_flavor.
+T16. Fixed a Hard Rule 6 violation found via playtest: choice buttons
+     rendered a pre-click hint showing the raw test expression
+     ("you can try, but: dream_thread >= 2") - visible before the player
+     even chose, on every tested choice on every card outside the
+     recension. Removed outright; no replacement hint shipped.
+T17. Generalized flavor text to ungated `effect:` choices (single `flavor:`
+     field, vs. pass_flavor/fail_flavor's pair) for cases where the effect
+     isn't obvious from the choice text - e.g. WK-003's fog walk yielding a
+     white pigment with no warning. Not retrofitted everywhere; most
+     untested choices are already self-explanatory from their own text.
 T15. Outside-perspective content (HB-004, MK-002, SH-003) — sailor/outsider
      rumor texture, shipped as an UNRATIFIED lore proposal per CLAUDE.md
      division of labor. See design/naming-proposals-v1.md "New proposal:

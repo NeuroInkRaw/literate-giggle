@@ -530,11 +530,15 @@ function resolveChoice(s, card, choice, ctx) {
   } else {
     branch = choice.effect;
   }
-  // Authored continuation prose for a tested branch. This is what stands in
-  // for a generic "it did not go your way" - the card says what happened,
-  // in scene, rather than the engine grading the attempt.
+  // Authored continuation prose. For a tested branch this is what stands in
+  // for a generic "it did not go your way" - the card says what happened, in
+  // scene, rather than the engine grading the attempt. An untested choice can
+  // still carry one `flavor:` line when its effect isn't obvious from the
+  // choice text alone - e.g. why walking slowly through fog leaves you with
+  // a pigment, which a bare "pigment: white" note doesn't explain on its own.
   const flavor = choice.test !== undefined
-    ? (passed ? choice.pass_flavor : choice.fail_flavor) : undefined;
+    ? (passed ? choice.pass_flavor : choice.fail_flavor)
+    : choice.flavor;
 
   const notes = applyEffects(s, branch, ctx);
   s.seen[card.id] = (s.seen[card.id] || 0) + 1;

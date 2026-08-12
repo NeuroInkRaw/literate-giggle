@@ -63,8 +63,6 @@
   }
   button.choice:hover:not(:disabled) { border-color: var(--warm); background: #211e17; }
   button.choice:disabled { color: var(--ink-faint); cursor: not-allowed; border-style: dashed; }
-  button.choice .req { display: block; font-size: .74rem; color: var(--ink-faint);
-    letter-spacing: .04em; margin-top: .2rem; }
   .bar { display: flex; gap: .8rem; align-items: center; margin-top: .8rem;
     font-size: .74rem; color: var(--ink-faint); }
   .bar button { background: none; border: none; color: var(--ink-faint);
@@ -115,7 +113,7 @@
     <button id="saveLog">download transcript</button>
     <button id="dbgToggle">debug panel</button>
     <button id="restart">restart run</button>
-    <span class="build" id="build">build 2026-08-12 · 0739ee59</span>
+    <span class="build" id="build">build 2026-08-12 · bddfd95a</span>
   </div>
   <div id="debug"></div>
 </div></footer>
@@ -1883,6 +1881,7 @@ window.CARDS = [
      "entrainment": 1,
      "pigment": "white"
     },
+    "flavor": "You come out the other side of it dusted pale at the shoulders, like the fog left a little of itself behind.",
     "note": "White pigment is the fog and only the fog (\u00a78). Every white costs entrainment. The player will notice this eventually and it should feel like a bad bargain they keep making.\n"
    },
    {
@@ -2584,11 +2583,15 @@ function resolveChoice(s, card, choice, ctx) {
   } else {
     branch = choice.effect;
   }
-  // Authored continuation prose for a tested branch. This is what stands in
-  // for a generic "it did not go your way" - the card says what happened,
-  // in scene, rather than the engine grading the attempt.
+  // Authored continuation prose. For a tested branch this is what stands in
+  // for a generic "it did not go your way" - the card says what happened, in
+  // scene, rather than the engine grading the attempt. An untested choice can
+  // still carry one `flavor:` line when its effect isn't obvious from the
+  // choice text alone - e.g. why walking slowly through fog leaves you with
+  // a pigment, which a bare "pigment: white" note doesn't explain on its own.
   const flavor = choice.test !== undefined
-    ? (passed ? choice.pass_flavor : choice.fail_flavor) : undefined;
+    ? (passed ? choice.pass_flavor : choice.fail_flavor)
+    : choice.flavor;
 
   const notes = applyEffects(s, branch, ctx);
   s.seen[card.id] = (s.seen[card.id] || 0) + 1;
@@ -3051,7 +3054,7 @@ function ask(prompt, options) {
     const b = document.createElement('button');
     b.className = 'choice';
     b.disabled = o.enabled === false;
-    b.innerHTML = tidy(o.label) + (o.req ? `<span class="req">${esc(o.req)}</span>` : '');
+    b.innerHTML = tidy(o.label);
     b.onclick = () => { box.innerHTML = ''; $('prompt').textContent = ''; o.go(); };
     box.appendChild(b);
   });
@@ -3061,10 +3064,15 @@ function ask(prompt, options) {
 
 function presentCard(card, ctx, after) {
   const el = entry(card.title, proseFor(S, card));
+  // No pre-click hint of a choice's test: earlier builds rendered the raw
+  // expression ("you can try, but: dream_thread >= 2") under the button,
+  // which both broke voice for every stat and directly violated Hard Rule 6
+  // for the hidden ones - the player saw the literal name dream_thread
+  // before ever choosing. Caught via playtest transcript. If a preview is
+  // wanted later it needs to be authored in-world text per choice, not the
+  // test expression.
   const opts = card.choices.map((ch) => ({
     label: ch.text,
-    req: ch.test !== undefined && !evaluate(ch.test, scopeOf(S))
-      ? `you can try, but: ${ch.test}` : '',
     go: () => {
       const r = resolveChoice(S, card, ch, ctx);
       outcome(el, ch.text, r.notes, r.entry, r.flavor);

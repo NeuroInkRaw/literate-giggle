@@ -34,14 +34,28 @@ All cards are YAML list entries in their pool/deck file. One file per pool.
         stands in for a flat pass/fail verdict — required in practice for
         any choice whose failure isn't already obvious from the effects,
         since the engine's only fallback is silence.
-      effect: { effects }         # ungated form — no test, so no flavor split
+      effect: { effects }         # ungated form
+      flavor: >                   # optional, ungated choices only. One line,
+        used when `effect` does something the choice text doesn't already
+        make obvious (a pigment, an item, a flag) — not needed when the
+        text already explains itself.
       note: designer intent, never rendered
 ```
 
-`pass_flavor` / `fail_flavor` only apply to a `test:` choice — an ungated
-`effect:` choice has no branch to distinguish, so write the outcome into
-`body_seed` or the choice `text` itself instead. Untested choices need no
-flavor field; there is nothing to disambiguate.
+`pass_flavor` / `fail_flavor` are for a `test:` choice, one per branch.
+`flavor` is for an ungated `effect:` choice, singular — there's only one
+branch to explain. Never author both forms on the same choice.
+
+Every tested choice needs `fail_flavor` in practice (`build.py` warns if it's
+missing); an ungated choice only needs `flavor` when the effect is a surprise
+— most `effect:` choices are already self-explanatory from their own text and
+don't need one.
+
+**Never write a choice-level hint that shows the test expression itself** (a
+past bug rendered `dream_thread >= 2` under the button before the player had
+even chosen — a Hard Rule 6 violation for the hidden stats, and code-voiced
+for every other one). A preview, if ever wanted, must be authored in-world
+text per choice, never the literal test.
 
 ## Effect vocabulary
 `beacon_standing, chorus_standing, scarring, heat, firefly_trust,

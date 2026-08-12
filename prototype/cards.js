@@ -1760,6 +1760,7 @@ window.CARDS = [
      "entrainment": 1,
      "pigment": "white"
     },
+    "flavor": "You come out the other side of it dusted pale at the shoulders, like the fog left a little of itself behind.",
     "note": "White pigment is the fog and only the fog (\u00a78). Every white costs entrainment. The player will notice this eventually and it should feel like a bad bargain they keep making.\n"
    },
    {

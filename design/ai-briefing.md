@@ -284,6 +284,20 @@ first slice: every failed test rendered the literal string "it did not go
 your way," on every card, unconditionally. Fixed by giving `resolveChoice`
 somewhere to look for authored text before it has to fall back to nothing.
 
+An ungated `effect:` choice (no `test:`) can carry a single `flavor:` line
+instead, for the cases where the choice text doesn't already explain what
+the effect did — a pigment or item gained without warning, say. Most
+untested choices don't need one; only add it where the outcome is a
+surprise.
+
+**A second, related bug also caught by playtest:** the choice buttons
+themselves used to render a pre-click hint showing the raw test expression —
+`"you can try, but: dream_thread >= 2"` under the button, before the player
+had chosen anything. That's a Hard Rule 6 violation for the hidden stats
+(the player saw the literal name `dream_thread`) and code-voiced for every
+other one. It's been removed outright. If a preview is ever wanted, it has
+to be authored in-world text per choice — never the test expression.
+
 ### The complete effect vocabulary
 
 Nothing outside this list is a valid effect. The build script rejects unknown
