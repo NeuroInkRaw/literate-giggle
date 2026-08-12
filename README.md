@@ -30,6 +30,12 @@ ways to play it:
    `.html` as plain text, which is why the raw URL alone shows you source code
    instead of a game.
 
+   Mind the ref: this branch name contains a slash, so the raw path is
+   ambiguous and needs a `refs/heads/` prefix —
+   `.../literate-giggle/refs/heads/claude/simple-game-creation-rpjkac/prototype/play.html`
+   returns the file where the same path without the prefix 404s. Once this is
+   merged to `main` the prefix stops mattering.
+
 `prototype/index.html` is the same game with the scripts kept in separate
 files; it is the version to edit, and it only works locally.
 
